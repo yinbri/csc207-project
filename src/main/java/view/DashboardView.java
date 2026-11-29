@@ -35,7 +35,7 @@ public class DashboardView extends JPanel implements DashboardViewModelListener 
         this.viewModel = viewModel;
         this.viewModel.addListener(this);
         this.addExpensePanel = new AddExpensePanel(viewModel);
-        this.budgetPanel = new BudgetPanel();
+        this.budgetPanel = new BudgetPanel(viewModel);
         this.summaryPanel = new SummaryPanel(viewModel);
 
         setLayout(new BorderLayout(10, 10));
