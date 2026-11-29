@@ -76,6 +76,7 @@ public class AppBuilder {
         final ViewSummaryInteractor interactor = new ViewSummaryInteractor(budgetDataAccess,
                 new ViewSummaryPresenter(dashboardViewModel));
         viewSummaryController = new ViewSummaryController(interactor);
+        dashboardView.getBudgetPanel().setViewSummaryController(viewSummaryController);
         dashboardView.getSummaryPanel().setController(viewSummaryController);
         return this;
     }
