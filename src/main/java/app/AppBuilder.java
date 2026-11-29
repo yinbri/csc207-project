@@ -77,6 +77,7 @@ public class AppBuilder {
                 new ViewSummaryPresenter(dashboardViewModel));
         viewSummaryController = new ViewSummaryController(interactor);
         dashboardView.getSummaryPanel().setController(viewSummaryController);
+        dashboardView.getAddExpensePanel().setViewSummaryController(viewSummaryController);
         return this;
     }
 

@@ -2,6 +2,7 @@ package view;
 
 import interface_adapter.add_expense.AddExpenseController;
 import interface_adapter.dashboard.DashboardViewModel;
+import interface_adapter.view_summary.ViewSummaryController;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -15,10 +16,12 @@ import java.time.LocalDate;
 
 /**
  * The form for the Add Expense use case: amount, category, description and date.
+ * After an expense is added, the monthly summary on screen is refreshed.
  */
 public class AddExpensePanel extends JPanel {
     private final DashboardViewModel viewModel;
     private AddExpenseController addExpenseController;
+    private ViewSummaryController viewSummaryController;
 
     private final JTextField amountField = new JTextField(8);
     private final JComboBox<String> categoryBox = new JComboBox<>(DashboardViewModel.getCategoryOptions());
@@ -53,10 +56,22 @@ public class AddExpensePanel extends JPanel {
         if (viewModel.getState().getError().isEmpty()) {
             amountField.setText("");
             descriptionField.setText("");
+            if (viewSummaryController != null) {
+                // Redraw the month currently shown so the new expense appears in it.
+                viewSummaryController.execute(viewModel.getState().getMonth());
+            }
         }
     }
 
     public void setAddExpenseController(AddExpenseController controller) {
         this.addExpenseController = controller;
+    }
+
+    /**
+     * Lets the panel refresh the monthly summary after an expense is added.
+     * @param controller the view summary controller
+     */
+    public void setViewSummaryController(ViewSummaryController controller) {
+        this.viewSummaryController = controller;
     }
 }
