@@ -25,13 +25,19 @@ public class ConvertCurrencyPresenter implements ConvertCurrencyOutputBoundary {
     public void prepareSuccessView(ConvertCurrencyOutputData outputData) {
         final String home = outputData.getHomeCurrency();
         final StringBuilder text = new StringBuilder();
-        text.append(String.format("1 %s = %.4f %s%n%n", outputData.getLocalCurrency(), outputData.getRate(), home));
+        text.append(String.format("1 %s = %.4f %s%n%n",
+                outputData.getLocalCurrency(), outputData.getRate(), home));
         if (outputData.hasBudget()) {
-            text.append("Budget: ").append(DashboardViewModel.formatMoney(home, outputData.getBudget())).append('\n');
+            text.append("Budget: ")
+                    .append(DashboardViewModel.formatMoney(home, outputData.getBudget()))
+                    .append('\n');
         }
-        text.append("Spent: ").append(DashboardViewModel.formatMoney(home, outputData.getTotalSpent())).append('\n');
+        text.append("Spent: ")
+                .append(DashboardViewModel.formatMoney(home, outputData.getTotalSpent()))
+                .append('\n');
         if (outputData.hasBudget()) {
-            text.append("Remaining: ").append(DashboardViewModel.formatMoney(home, outputData.getRemaining()))
+            text.append("Remaining: ")
+                    .append(DashboardViewModel.formatMoney(home, outputData.getRemaining()))
                     .append('\n');
         }
         text.append('\n');

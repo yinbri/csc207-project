@@ -84,6 +84,7 @@ public class ConvertCurrencyInteractor implements ConvertCurrencyInputBoundary {
         }
 
         presenter.prepareSuccessView(new ConvertCurrencyOutputData(localCurrency, homeCurrency,
-                rate.getRate(), hasBudget, budget, rate.convert(spending.getTotal()), remaining, categoryTotals));
+                rate.getRate(), hasBudget, budget, rate.convert(spending.getTotal()), remaining,
+                categoryTotals));
     }
 }

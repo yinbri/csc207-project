@@ -23,7 +23,8 @@ public class AddExpensePanel extends JPanel {
     private ViewSummaryController viewSummaryController;
 
     private final JTextField amountField = new JTextField(8);
-    private final JComboBox<String> categoryBox = new JComboBox<>(DashboardViewModel.getCategoryOptions());
+    private final JComboBox<String> categoryBox =
+            new JComboBox<>(DashboardViewModel.getCategoryOptions());
     private final JTextField descriptionField = new JTextField(12);
     private final JTextField dateField = new JTextField(LocalDate.now().toString(), 10);
 
@@ -36,7 +37,8 @@ public class AddExpensePanel extends JPanel {
         this.viewModel = viewModel;
 
         setLayout(new GridLayout(0, 2, 5, 5));
-        setBorder(BorderFactory.createTitledBorder("Add an expense (" + DashboardViewModel.LOCAL_CURRENCY + ")"));
+        setBorder(BorderFactory.createTitledBorder(
+                "Add an expense (" + DashboardViewModel.LOCAL_CURRENCY + ")"));
         setAlignmentX(Component.LEFT_ALIGNMENT);
 
         final JButton addExpense = new JButton("Add expense");

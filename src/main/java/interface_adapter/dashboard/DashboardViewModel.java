@@ -12,7 +12,8 @@ public class DashboardViewModel {
     public static final String VIEW_NAME = "dashboard";
     public static final String LOCAL_CURRENCY = "CAD";
     public static final String[] HOME_CURRENCY_OPTIONS = {
-        "CNY", "INR", "KRW", "JPY", "VND", "PHP", "PKR", "BDT", "NGN", "BRL", "MXN", "EUR", "GBP", "USD",
+        "CNY", "INR", "KRW", "JPY", "VND", "PHP", "PKR",
+        "BDT", "NGN", "BRL", "MXN", "EUR", "GBP", "USD",
     };
 
     /**

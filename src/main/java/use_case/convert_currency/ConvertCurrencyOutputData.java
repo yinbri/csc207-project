@@ -3,7 +3,8 @@ package use_case.convert_currency;
 import java.util.Map;
 
 /**
- * Output Data for the View Spending in Home Currency use case. All amounts are in the home currency.
+ * Output Data for the View Spending in Home Currency use case.
+ * All amounts are in the home currency.
  */
 public class ConvertCurrencyOutputData {
     private final String localCurrency;
@@ -27,9 +28,9 @@ public class ConvertCurrencyOutputData {
      * @param remaining budget minus spent (0 if no budget is set)
      * @param categoryTotals the amount spent per category display name
      */
-    public ConvertCurrencyOutputData(String localCurrency, String homeCurrency, double rate, boolean hasBudget,
-                                     double budget, double totalSpent, double remaining,
-                                     Map<String, Double> categoryTotals) {
+    public ConvertCurrencyOutputData(String localCurrency, String homeCurrency, double rate,
+                                     boolean hasBudget, double budget, double totalSpent,
+                                     double remaining, Map<String, Double> categoryTotals) {
         this.localCurrency = localCurrency;
         this.homeCurrency = homeCurrency;
         this.rate = rate;

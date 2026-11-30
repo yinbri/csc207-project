@@ -23,7 +23,8 @@ public class Expense {
      * @param date the day the money was spent
      * @throws IllegalArgumentException if amount is not positive
      */
-    public Expense(String id, double amount, Category category, String description, LocalDate date) {
+    public Expense(String id, double amount, Category category, String description,
+                   LocalDate date) {
         if (amount <= 0) {
             throw new IllegalArgumentException("Expense amount must be positive.");
         }

@@ -61,7 +61,8 @@ public class MonthlySpending {
             totals.put(category, 0.0);
         }
         for (Expense expense : expenses) {
-            totals.put(expense.getCategory(), totals.get(expense.getCategory()) + expense.getAmount());
+            final Category category = expense.getCategory();
+            totals.put(category, totals.get(category) + expense.getAmount());
         }
         return totals;
     }

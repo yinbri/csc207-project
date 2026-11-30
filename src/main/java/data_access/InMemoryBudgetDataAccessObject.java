@@ -20,7 +20,8 @@ import use_case.view_summary.ViewSummaryDataAccessInterface;
  * extends this class, it picks those interfaces up automatically.</p>
  */
 public class InMemoryBudgetDataAccessObject implements AddExpenseDataAccessInterface,
-        SetBudgetDataAccessInterface, ViewSummaryDataAccessInterface, ConvertCurrencyDataAccessInterface {
+        SetBudgetDataAccessInterface, ViewSummaryDataAccessInterface,
+        ConvertCurrencyDataAccessInterface {
 
     protected final List<Expense> expenses = new ArrayList<>();
     protected final Map<YearMonth, MonthlyBudget> budgets = new HashMap<>();

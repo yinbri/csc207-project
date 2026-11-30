@@ -26,7 +26,8 @@ import view.DashboardView;
  */
 public class AppBuilder {
     private final FileBudgetDataAccessObject budgetDataAccess;
-    private final ExchangeRateApiDataAccessObject exchangeRateDataAccess = new ExchangeRateApiDataAccessObject();
+    private final ExchangeRateApiDataAccessObject exchangeRateDataAccess =
+            new ExchangeRateApiDataAccessObject();
 
     private DashboardViewModel dashboardViewModel;
     private DashboardView dashboardView;
@@ -60,7 +61,8 @@ public class AppBuilder {
     public AppBuilder addAddExpenseUseCase() {
         final AddExpenseInteractor interactor = new AddExpenseInteractor(budgetDataAccess,
                 new AddExpensePresenter(dashboardViewModel));
-        dashboardView.getAddExpensePanel().setAddExpenseController(new AddExpenseController(interactor));
+        dashboardView.getAddExpensePanel()
+                .setAddExpenseController(new AddExpenseController(interactor));
         return this;
     }
 
@@ -100,7 +102,8 @@ public class AppBuilder {
         final ConvertCurrencyInteractor interactor = new ConvertCurrencyInteractor(budgetDataAccess,
                 exchangeRateDataAccess, new ConvertCurrencyPresenter(dashboardViewModel),
                 DashboardViewModel.LOCAL_CURRENCY);
-        dashboardView.getCurrencyPanel().setConvertCurrencyController(new ConvertCurrencyController(interactor));
+        dashboardView.getCurrencyPanel()
+                .setConvertCurrencyController(new ConvertCurrencyController(interactor));
         return this;
     }
 

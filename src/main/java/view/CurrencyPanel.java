@@ -22,7 +22,8 @@ public class CurrencyPanel extends JPanel {
     private final Supplier<String> monthSupplier;
     private ConvertCurrencyController convertCurrencyController;
 
-    private final JComboBox<String> homeCurrencyBox = new JComboBox<>(DashboardViewModel.HOME_CURRENCY_OPTIONS);
+    private final JComboBox<String> homeCurrencyBox =
+            new JComboBox<>(DashboardViewModel.HOME_CURRENCY_OPTIONS);
     private final JTextArea convertedArea = new JTextArea(10, 22);
 
     /**
@@ -53,7 +54,8 @@ public class CurrencyPanel extends JPanel {
 
     private void submit() {
         if (convertCurrencyController != null) {
-            convertCurrencyController.execute(monthSupplier.get(), (String) homeCurrencyBox.getSelectedItem());
+            convertCurrencyController.execute(monthSupplier.get(),
+                    (String) homeCurrencyBox.getSelectedItem());
         }
     }
 

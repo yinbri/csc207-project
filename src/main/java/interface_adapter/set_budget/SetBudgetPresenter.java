@@ -24,8 +24,9 @@ public class SetBudgetPresenter implements SetBudgetOutputBoundary {
     public void prepareSuccessView(SetBudgetOutputData outputData) {
         final DashboardState state = viewModel.getState();
         state.setError("");
-        state.setMessage("Budget for " + outputData.getMonth() + " set to "
-                + DashboardViewModel.formatMoney(DashboardViewModel.LOCAL_CURRENCY, outputData.getLimit()) + ".");
+        final String limit = DashboardViewModel.formatMoney(DashboardViewModel.LOCAL_CURRENCY,
+                outputData.getLimit());
+        state.setMessage("Budget for " + outputData.getMonth() + " set to " + limit + ".");
         viewModel.notifyStateChanged();
     }
 

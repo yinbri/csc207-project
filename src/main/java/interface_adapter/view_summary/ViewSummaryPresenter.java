@@ -42,7 +42,8 @@ public class ViewSummaryPresenter implements ViewSummaryOutputBoundary {
 
         final List<String> categoryLines = new ArrayList<>();
         for (Map.Entry<String, Double> entry : outputData.getCategoryTotals().entrySet()) {
-            categoryLines.add(entry.getKey() + ": " + DashboardViewModel.formatMoney(cur, entry.getValue()));
+            categoryLines.add(entry.getKey() + ": "
+                    + DashboardViewModel.formatMoney(cur, entry.getValue()));
         }
         state.setCategoryLines(categoryLines);
 

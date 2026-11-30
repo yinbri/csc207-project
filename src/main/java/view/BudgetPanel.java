@@ -33,7 +33,8 @@ public class BudgetPanel extends JPanel {
         this.viewModel = viewModel;
 
         setLayout(new GridLayout(0, 2, 5, 5));
-        setBorder(BorderFactory.createTitledBorder("Monthly budget (" + DashboardViewModel.LOCAL_CURRENCY + ")"));
+        setBorder(BorderFactory.createTitledBorder(
+                "Monthly budget (" + DashboardViewModel.LOCAL_CURRENCY + ")"));
         setAlignmentX(Component.LEFT_ALIGNMENT);
 
         final JButton setBudget = new JButton("Set budget");
@@ -50,7 +51,8 @@ public class BudgetPanel extends JPanel {
     private void submit() {
         setBudgetController.execute(monthField.getText(), limitField.getText());
         if (viewModel.getState().getError().isEmpty() && viewSummaryController != null) {
-            // Show the month whose budget was just set, so the new budget and remaining amount appear.
+            // Show the month whose budget was just set,
+            // so the new budget and remaining amount appear.
             viewSummaryController.execute(monthField.getText());
         }
     }

@@ -41,7 +41,8 @@ public class ViewSummaryInteractor implements ViewSummaryInputBoundary {
             return;
         }
 
-        final MonthlySpending spending = new MonthlySpending(month, dataAccess.getExpensesForMonth(month));
+        final MonthlySpending spending = new MonthlySpending(month,
+                dataAccess.getExpensesForMonth(month));
 
         final boolean hasBudget = dataAccess.hasBudget(month);
         double budgetLimit = 0;
@@ -63,11 +64,12 @@ public class ViewSummaryInteractor implements ViewSummaryInputBoundary {
         sorted.sort(Comparator.comparing(Expense::getDate));
         final List<ExpenseRow> rows = new ArrayList<>();
         for (Expense expense : sorted) {
-            rows.add(new ExpenseRow(expense.getDate().toString(), expense.getCategory().getDisplayName(),
+            rows.add(new ExpenseRow(expense.getDate().toString(),
+                    expense.getCategory().getDisplayName(),
                     expense.getDescription(), expense.getAmount()));
         }
 
-        presenter.prepareSuccessView(new ViewSummaryOutputData(month.toString(), hasBudget, budgetLimit,
-                spending.getTotal(), remaining, overBudget, categoryTotals, rows));
+        presenter.prepareSuccessView(new ViewSummaryOutputData(month.toString(), hasBudget,
+                budgetLimit, spending.getTotal(), remaining, overBudget, categoryTotals, rows));
     }
 }
