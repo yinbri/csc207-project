@@ -1,0 +1,36 @@
+@startuml seq-edit-expense
+title Edit Expense, extension beyond the MVP (lead: Kevin Liu)
+autonumber
+actor Student
+participant SummaryPanel <<View>>
+participant EditExpenseDialog <<View>>
+participant EditExpenseController <<Controller>>
+participant EditExpenseInteractor <<Interactor>>
+participant Expense <<Entity>>
+participant "FileBudgetDataAccessObject" as DAO <<EditExpenseDataAccessInterface>>
+participant EditExpensePresenter <<Presenter>>
+participant DashboardViewModel <<ViewModel>>
+participant ViewSummaryController <<Controller>>
+
+Student -> SummaryPanel : select a row, click "Edit selected expense"\n(or double-click the row)
+SummaryPanel -> DashboardViewModel : read the row's id and current values
+SummaryPanel -> EditExpenseDialog : show(amount, category, description, date)
+Student -> EditExpenseDialog : correct the values, click OK
+EditExpenseDialog --> SummaryPanel : new values
+SummaryPanel -> EditExpenseController : execute(id, amount, category, description, date)
+EditExpenseController -> EditExpenseInteractor : execute(EditExpenseInputData)
+EditExpenseInteractor -> DAO : hasExpense(id)
+alt expense exists and new values are valid
+  EditExpenseInteractor -> Expense ** : new Expense(same id, new values)
+  EditExpenseInteractor -> DAO : updateExpense(expense)
+  DAO -> DAO : rewrite budget_data.json
+  EditExpenseInteractor -> EditExpensePresenter : prepareSuccessView(EditExpenseOutputData)
+  EditExpensePresenter -> DashboardViewModel : message = "Updated expense: ..."\nnotifyStateChanged()
+  SummaryPanel -> ViewSummaryController : execute(month shown)
+  note right of ViewSummaryController : redraws the table\nand totals
+else missing expense, invalid amount, category or date
+  EditExpenseInteractor -> EditExpensePresenter : prepareFailView("Amount must be a number, e.g. 12.50")
+  EditExpensePresenter -> DashboardViewModel : error = ...\nnotifyStateChanged()
+  SummaryPanel -> EditExpenseDialog : show the error, reopen with what was typed
+end
+@enduml

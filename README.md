@@ -38,6 +38,9 @@ next time the app is opened.
 4. **See my spending in my home currency** — As an international student, I want to see my budget and
    spending converted into my home currency, so that I can understand the amounts in terms I am used to
    (and explain them to my family).
+5. **Fix a mistake in an expense** — As an international student, I want to correct the amount,
+   category, description or date of an expense I already recorded, so that my totals stay accurate
+   without deleting and re-entering it.
 
 ---
 
@@ -76,6 +79,20 @@ next time the app is opened.
   - The chosen currency is the same as the local currency → the student is told there is nothing to
     convert.
 
+### Use Case 5: Edit Expense (extension beyond the MVP)
+- **Main flow:** The student selects an expense in the monthly summary and chooses to edit it (or
+  double-clicks it). A form shows the expense's current amount, category, description and date. The
+  student corrects any of them and confirms. The expense is updated, and the summary and totals
+  update to match.
+- **Alternative flows:**
+  - No expense is selected → the student is asked to select one first.
+  - The amount is not a number, or is not greater than zero → the student is told what is wrong and
+    the form reopens with what they typed.
+  - The date is not a valid `YYYY-MM-DD` date → the student is told the expected format and the form
+    reopens.
+  - The new date is in a different month → the expense moves to that month.
+  - The student cancels → nothing changes.
+
 ---
 
 ## Minimal Viable Product (MVP)
@@ -89,6 +106,8 @@ interfaces it needs, its controller and presenter, and the part of the UI that t
 | Kevin Liu | Set Monthly Budget |
 | Jinyeong Soul | View Monthly Summary |
 | Alexandra Nguyen | View Spending in Home Currency |
+
+**Extension beyond the MVP:** Edit Expense (lead: Kevin Liu).
 
 ---
 
@@ -163,6 +182,7 @@ To regenerate after a design change: `java -jar plantuml.jar -tpng docs/*.puml`.
 | Set Monthly Budget | Kevin Liu | [ca-set-budget.png](docs/ca-set-budget.png) |
 | View Monthly Summary | Jinyeong Soul | [ca-view-summary.png](docs/ca-view-summary.png) |
 | View Spending in Home Currency | Alexandra Nguyen | [ca-convert-currency.png](docs/ca-convert-currency.png) |
+| Edit Expense (extension) | Kevin Liu | [ca-edit-expense.png](docs/ca-edit-expense.png) |
 
 ### Sequence Diagrams
 
@@ -172,6 +192,7 @@ To regenerate after a design change: `java -jar plantuml.jar -tpng docs/*.puml`.
 | Set Monthly Budget | Kevin Liu | [seq-set-budget.png](docs/seq-set-budget.png) |
 | View Monthly Summary | Jinyeong Soul | [seq-view-summary.png](docs/seq-view-summary.png) |
 | View Spending in Home Currency | Alexandra Nguyen | [seq-convert-currency.png](docs/seq-convert-currency.png) |
+| Edit Expense (extension) | Kevin Liu | [seq-edit-expense.png](docs/seq-edit-expense.png) |
 
 ---
 
@@ -184,7 +205,8 @@ src/main/java
 ├── entity/             Expense, Category, MonthlySpending, MonthlyBudget, ExchangeRate
 ├── use_case/           one package per use case, each with InputBoundary, InputData, Interactor,
 │                       OutputBoundary, OutputData and a DataAccessInterface
-│                       (add_expense, set_budget, view_summary, convert_currency)
+│                       (add_expense, set_budget, view_summary, convert_currency,
+│                       edit_expense)
 ├── interface_adapter/  a Controller and Presenter per use case, plus the dashboard
 │                       ViewModel and State
 ├── data_access/        FileBudgetDataAccessObject, InMemoryBudgetDataAccessObject,
@@ -215,7 +237,9 @@ package, never about Swing, OkHttp or files. Presenters update the `DashboardVie
 | Use case: View Spending in Home Currency (interactor, controller, presenter, `CurrencyPanel`, interactor tests) | Merged (PR 9) |
 | Refresh the summary after adding an expense / setting a budget | Merged (PRs 10, 11) |
 | Unit tests for every interactor, 100% line coverage of entities and use cases | Done: every entity and use case class at 100% line coverage (JaCoCo) |
-| UML class diagrams, sequence diagrams, demo data | This PR (PR 13) |
+| UML class diagrams, sequence diagrams, demo data | Merged (PR 13) |
+| Checkstyle fixes (everything except indentation and package names) | Merged |
+| Extension: Edit Expense (interactor, controller, presenter, `EditExpenseDialog`, interactor tests) | This PR |
 
 ---
 
@@ -233,7 +257,8 @@ of the window. Invalid input shows an error there instead. View Monthly Summary 
 month at startup. Type a month and press **Show month** to see that month's expenses, budget, remaining
 amount, and category totals. The remaining amount is red when spending is over the budget. Choose a
 home currency and press **Convert** to see the shown month's budget, spending, and category totals in
-that currency (needs internet for the live exchange rate).
+that currency (needs internet for the live exchange rate). To fix a mistake, select an expense in
+the table and press **Edit selected expense** (or double-click it).
 
 To keep data somewhere else, pass a file path as the first program argument.
 

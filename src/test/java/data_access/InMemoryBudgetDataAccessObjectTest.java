@@ -41,4 +41,21 @@ class InMemoryBudgetDataAccessObjectTest {
         assertEquals(1800, dao.getBudget(NOV).getLimit());
         assertFalse(dao.hasBudget(NOV.minusMonths(1)));
     }
+
+    @Test
+    void updateExpenseReplacesOnlyTheMatchingId() {
+        final InMemoryBudgetDataAccessObject dao = new InMemoryBudgetDataAccessObject();
+        dao.saveExpense(new Expense("1", 20, Category.FOOD, "Lunch", LocalDate.of(2026, 11, 5)));
+        dao.saveExpense(new Expense("2", 900, Category.RENT, "Rent", LocalDate.of(2026, 11, 1)));
+        assertTrue(dao.hasExpense("2"));
+        assertFalse(dao.hasExpense("3"));
+
+        dao.updateExpense(new Expense("2", 950, Category.RENT, "Rent", LocalDate.of(2026, 11, 1)));
+        dao.updateExpense(new Expense("3", 5, Category.OTHER, "Not saved", LocalDate.of(2026, 11, 1)));
+
+        final List<Expense> november = dao.getExpensesForMonth(NOV);
+        assertEquals(2, november.size());
+        assertEquals(20, november.get(0).getAmount());
+        assertEquals(950, november.get(1).getAmount());
+    }
 }

@@ -63,4 +63,18 @@ class FileBudgetDataAccessObjectTest {
         assertTrue(dao.getExpensesForMonth(NOV).isEmpty());
         assertFalse(dao.hasBudget(NOV));
     }
+
+    @Test
+    void editedExpenseSurvivesReopening() {
+        final String file = tempDir.resolve("edit.json").toString();
+        final FileBudgetDataAccessObject first = new FileBudgetDataAccessObject(file);
+        first.saveExpense(new Expense("e1", 2500, Category.RENT, "YC Condos",
+                LocalDate.of(2026, 11, 20)));
+        first.updateExpense(new Expense("e1", 1800, Category.RENT, "YC Condos",
+                LocalDate.of(2026, 11, 20)));
+
+        final List<Expense> expenses = new FileBudgetDataAccessObject(file).getExpensesForMonth(NOV);
+        assertEquals(1, expenses.size());
+        assertEquals(1800, expenses.get(0).getAmount());
+    }
 }

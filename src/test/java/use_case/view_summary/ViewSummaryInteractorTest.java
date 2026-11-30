@@ -53,6 +53,7 @@ class ViewSummaryInteractorTest {
                 assertEquals(2, out.getExpenses().size());
                 final ExpenseRow first = out.getExpenses().get(0);
                 assertEquals("2026-11-02", first.getDate());
+                assertEquals("2", first.getId());
                 assertEquals("Food", first.getCategory());
                 assertEquals("Groceries", first.getDescription());
                 assertEquals(40, first.getAmount());

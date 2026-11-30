@@ -7,6 +7,8 @@ import interface_adapter.add_expense.AddExpensePresenter;
 import interface_adapter.convert_currency.ConvertCurrencyController;
 import interface_adapter.convert_currency.ConvertCurrencyPresenter;
 import interface_adapter.dashboard.DashboardViewModel;
+import interface_adapter.edit_expense.EditExpenseController;
+import interface_adapter.edit_expense.EditExpensePresenter;
 import interface_adapter.set_budget.SetBudgetController;
 import interface_adapter.set_budget.SetBudgetPresenter;
 import interface_adapter.view_summary.ViewSummaryController;
@@ -16,6 +18,7 @@ import javax.swing.JFrame;
 import javax.swing.WindowConstants;
 import use_case.add_expense.AddExpenseInteractor;
 import use_case.convert_currency.ConvertCurrencyInteractor;
+import use_case.edit_expense.EditExpenseInteractor;
 import use_case.set_budget.SetBudgetInteractor;
 import use_case.view_summary.ViewSummaryInteractor;
 import view.DashboardView;
@@ -104,6 +107,19 @@ public class AppBuilder {
                 DashboardViewModel.LOCAL_CURRENCY);
         dashboardView.getCurrencyPanel()
                 .setConvertCurrencyController(new ConvertCurrencyController(interactor));
+        return this;
+    }
+
+    /**
+     * Adds the Edit Expense use case (select a row in the summary table, then edit it).
+     *
+     * @return this builder
+     */
+    public AppBuilder addEditExpenseUseCase() {
+        final EditExpenseInteractor interactor = new EditExpenseInteractor(budgetDataAccess,
+                new EditExpensePresenter(dashboardViewModel));
+        dashboardView.getSummaryPanel()
+                .setEditExpenseController(new EditExpenseController(interactor));
         return this;
     }
 
