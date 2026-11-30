@@ -1,0 +1,54 @@
+@startuml ca-edit-expense
+title Edit Expense (extension): Clean Architecture (lead: Kevin Liu)
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+left to right direction
+
+package "Frameworks & Drivers" #FDEDEC {
+  class SummaryPanel
+  class EditExpenseDialog
+  class DashboardView
+  class InMemoryBudgetDataAccessObject
+  class FileBudgetDataAccessObject
+}
+package "Interface Adapters" #FEF9E7 {
+  class EditExpenseController
+  class EditExpensePresenter
+  class DashboardViewModel
+}
+package "Use Cases" #EAFAF1 {
+  interface EditExpenseInputBoundary {
+    + execute(inputData : EditExpenseInputData)
+  }
+  class EditExpenseInputData
+  class EditExpenseInteractor
+  interface EditExpenseOutputBoundary {
+    + prepareSuccessView(outputData : EditExpenseOutputData)
+    + prepareFailView(errorMessage : String)
+  }
+  class EditExpenseOutputData
+  interface EditExpenseDataAccessInterface
+}
+package "Entities" #EBF5FB {
+  class Expense
+  class Category
+}
+
+DashboardView *-- SummaryPanel
+SummaryPanel ..> EditExpenseDialog : opens
+SummaryPanel --> EditExpenseController
+EditExpenseController --> EditExpenseInputBoundary
+EditExpenseController ..> EditExpenseInputData : creates
+EditExpenseInteractor ..|> EditExpenseInputBoundary
+EditExpenseInteractor --> EditExpenseOutputBoundary
+EditExpenseInteractor ..> EditExpenseOutputData : creates
+EditExpenseInteractor --> EditExpenseDataAccessInterface
+EditExpensePresenter ..|> EditExpenseOutputBoundary
+EditExpensePresenter --> DashboardViewModel
+DashboardView ..> DashboardViewModel : observes
+InMemoryBudgetDataAccessObject ..|> EditExpenseDataAccessInterface
+FileBudgetDataAccessObject --|> InMemoryBudgetDataAccessObject
+EditExpenseInteractor ..> Expense
+EditExpenseInteractor ..> Category
+@enduml
