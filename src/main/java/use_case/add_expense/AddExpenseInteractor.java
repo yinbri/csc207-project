@@ -13,6 +13,12 @@ public class AddExpenseInteractor implements AddExpenseInputBoundary {
     private final AddExpenseDataAccessInterface dataAccess;
     private final AddExpenseOutputBoundary presenter;
 
+    /**
+     * Creates the interactor.
+     *
+     * @param dataAccess where expenses are saved
+     * @param presenter the output boundary to report the result to
+     */
     public AddExpenseInteractor(AddExpenseDataAccessInterface dataAccess,
                                 AddExpenseOutputBoundary presenter) {
         this.dataAccess = dataAccess;

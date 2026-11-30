@@ -11,6 +11,11 @@ import use_case.set_budget.SetBudgetOutputData;
 public class SetBudgetPresenter implements SetBudgetOutputBoundary {
     private final DashboardViewModel viewModel;
 
+    /**
+     * Creates the presenter.
+     *
+     * @param viewModel the dashboard view model to update with the result
+     */
     public SetBudgetPresenter(DashboardViewModel viewModel) {
         this.viewModel = viewModel;
     }

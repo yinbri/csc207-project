@@ -11,6 +11,11 @@ import use_case.add_expense.AddExpenseOutputData;
 public class AddExpensePresenter implements AddExpenseOutputBoundary {
     private final DashboardViewModel viewModel;
 
+    /**
+     * Creates the presenter.
+     *
+     * @param viewModel the dashboard view model to update with the result
+     */
     public AddExpensePresenter(DashboardViewModel viewModel) {
         this.viewModel = viewModel;
     }

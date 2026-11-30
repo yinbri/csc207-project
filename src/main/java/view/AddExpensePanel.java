@@ -27,6 +27,11 @@ public class AddExpensePanel extends JPanel {
     private final JTextField descriptionField = new JTextField(12);
     private final JTextField dateField = new JTextField(LocalDate.now().toString(), 10);
 
+    /**
+     * Creates the Add Expense form.
+     *
+     * @param viewModel the dashboard view model, used to check whether adding succeeded
+     */
     public AddExpensePanel(DashboardViewModel viewModel) {
         this.viewModel = viewModel;
 

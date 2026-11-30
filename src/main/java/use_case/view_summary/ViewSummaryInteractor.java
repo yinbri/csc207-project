@@ -19,6 +19,12 @@ public class ViewSummaryInteractor implements ViewSummaryInputBoundary {
     private final ViewSummaryDataAccessInterface dataAccess;
     private final ViewSummaryOutputBoundary presenter;
 
+    /**
+     * Creates the interactor.
+     *
+     * @param dataAccess where expenses and budgets are read from
+     * @param presenter the output boundary to report the result to
+     */
     public ViewSummaryInteractor(ViewSummaryDataAccessInterface dataAccess,
                                  ViewSummaryOutputBoundary presenter) {
         this.dataAccess = dataAccess;

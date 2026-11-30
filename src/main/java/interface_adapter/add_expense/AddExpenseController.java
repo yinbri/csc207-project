@@ -9,6 +9,11 @@ import use_case.add_expense.AddExpenseInputData;
 public class AddExpenseController {
     private final AddExpenseInputBoundary interactor;
 
+    /**
+     * Creates the controller.
+     *
+     * @param interactor the Add Expense use case to start
+     */
     public AddExpenseController(AddExpenseInputBoundary interactor) {
         this.interactor = interactor;
     }

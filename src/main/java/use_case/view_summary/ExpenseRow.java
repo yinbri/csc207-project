@@ -10,6 +10,14 @@ public class ExpenseRow {
     private final String description;
     private final double amount;
 
+    /**
+     * Creates a display row for one expense.
+     *
+     * @param date the date in YYYY-MM-DD format
+     * @param category the category display name
+     * @param description the description
+     * @param amount the amount in the local currency
+     */
     public ExpenseRow(String date, String category, String description, double amount) {
         this.date = date;
         this.category = category;

@@ -10,6 +10,14 @@ public class AddExpenseInputData {
     private final String description;
     private final String date;
 
+    /**
+     * Creates the input data, keeping each value exactly as the user typed it.
+     *
+     * @param amount the amount, e.g. "12.50"
+     * @param category the category display name, e.g. "Food"
+     * @param description a short description (may be empty)
+     * @param date the date in YYYY-MM-DD format
+     */
     public AddExpenseInputData(String amount, String category, String description, String date) {
         this.amount = amount;
         this.category = category;

@@ -15,6 +15,11 @@ import use_case.view_summary.ViewSummaryOutputData;
 public class ViewSummaryPresenter implements ViewSummaryOutputBoundary {
     private final DashboardViewModel viewModel;
 
+    /**
+     * Creates the presenter.
+     *
+     * @param viewModel the dashboard view model to update with the result
+     */
     public ViewSummaryPresenter(DashboardViewModel viewModel) {
         this.viewModel = viewModel;
     }

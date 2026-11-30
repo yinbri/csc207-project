@@ -9,6 +9,11 @@ import use_case.convert_currency.ConvertCurrencyInputData;
 public class ConvertCurrencyController {
     private final ConvertCurrencyInputBoundary interactor;
 
+    /**
+     * Creates the controller.
+     *
+     * @param interactor the View Spending in Home Currency use case to start
+     */
     public ConvertCurrencyController(ConvertCurrencyInputBoundary interactor) {
         this.interactor = interactor;
     }

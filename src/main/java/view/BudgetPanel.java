@@ -24,6 +24,11 @@ public class BudgetPanel extends JPanel {
     private final JTextField monthField = new JTextField(YearMonth.now().toString(), 8);
     private final JTextField limitField = new JTextField(8);
 
+    /**
+     * Creates the Set Monthly Budget form.
+     *
+     * @param viewModel the dashboard view model, used to check whether saving succeeded
+     */
     public BudgetPanel(DashboardViewModel viewModel) {
         this.viewModel = viewModel;
 

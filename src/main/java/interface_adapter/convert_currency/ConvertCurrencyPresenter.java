@@ -12,6 +12,11 @@ import use_case.convert_currency.ConvertCurrencyOutputData;
 public class ConvertCurrencyPresenter implements ConvertCurrencyOutputBoundary {
     private final DashboardViewModel viewModel;
 
+    /**
+     * Creates the presenter.
+     *
+     * @param viewModel the dashboard view model to update with the result
+     */
     public ConvertCurrencyPresenter(DashboardViewModel viewModel) {
         this.viewModel = viewModel;
     }

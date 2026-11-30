@@ -11,6 +11,12 @@ public class SetBudgetInteractor implements SetBudgetInputBoundary {
     private final SetBudgetDataAccessInterface dataAccess;
     private final SetBudgetOutputBoundary presenter;
 
+    /**
+     * Creates the interactor.
+     *
+     * @param dataAccess where budgets are saved
+     * @param presenter the output boundary to report the result to
+     */
     public SetBudgetInteractor(SetBudgetDataAccessInterface dataAccess,
                                SetBudgetOutputBoundary presenter) {
         this.dataAccess = dataAccess;

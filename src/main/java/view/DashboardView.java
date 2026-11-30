@@ -29,6 +29,11 @@ public class DashboardView extends JPanel implements DashboardViewModelListener 
 
     private final JLabel messageLabel = new JLabel(" ");
 
+    /**
+     * Creates the main screen and its four panels.
+     *
+     * @param viewModel the dashboard view model this view observes
+     */
     public DashboardView(DashboardViewModel viewModel) {
         this.viewModel = viewModel;
         this.viewModel.addListener(this);

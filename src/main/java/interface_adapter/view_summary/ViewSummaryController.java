@@ -9,6 +9,11 @@ import use_case.view_summary.ViewSummaryInputData;
 public class ViewSummaryController {
     private final ViewSummaryInputBoundary interactor;
 
+    /**
+     * Creates the controller.
+     *
+     * @param interactor the View Monthly Summary use case to start
+     */
     public ViewSummaryController(ViewSummaryInputBoundary interactor) {
         this.interactor = interactor;
     }

@@ -40,6 +40,11 @@ public class DashboardViewModel {
         this.state = state;
     }
 
+    /**
+     * Registers a listener to be told whenever the state changes.
+     *
+     * @param listener the listener, usually a view
+     */
     public void addListener(DashboardViewModelListener listener) {
         listeners.add(listener);
     }
