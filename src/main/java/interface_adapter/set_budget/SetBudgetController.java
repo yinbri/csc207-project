@@ -15,6 +15,7 @@ public class SetBudgetController {
 
     /**
      * Starts the Set Budget use case.
+     *
      * @param month the month as typed (YYYY-MM)
      * @param limit the budget as typed
      */

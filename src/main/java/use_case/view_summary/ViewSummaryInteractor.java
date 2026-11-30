@@ -4,7 +4,6 @@ import entity.Category;
 import entity.Expense;
 import entity.MonthlyBudget;
 import entity.MonthlySpending;
-
 import java.time.YearMonth;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
@@ -31,8 +30,7 @@ public class ViewSummaryInteractor implements ViewSummaryInputBoundary {
         final YearMonth month;
         try {
             month = YearMonth.parse(inputData.getMonth().trim());
-        }
-        catch (DateTimeParseException ex) {
+        } catch (DateTimeParseException ex) {
             presenter.prepareFailView("Month must be in YYYY-MM format.");
             return;
         }

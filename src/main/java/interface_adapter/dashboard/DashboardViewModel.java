@@ -1,7 +1,6 @@
 package interface_adapter.dashboard;
 
 import entity.Category;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,6 +17,7 @@ public class DashboardViewModel {
 
     /**
      * Returns the category names the user can choose from.
+     *
      * @return category display names
      */
     public static String[] getCategoryOptions() {
@@ -55,6 +55,7 @@ public class DashboardViewModel {
 
     /**
      * Formats an amount of money for display, e.g. "CAD 1,234.50".
+     *
      * @param currency ISO currency code
      * @param amount the amount
      * @return the formatted string

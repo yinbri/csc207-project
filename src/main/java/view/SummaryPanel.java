@@ -4,7 +4,11 @@ import interface_adapter.dashboard.DashboardState;
 import interface_adapter.dashboard.DashboardViewModel;
 import interface_adapter.dashboard.DashboardViewModelListener;
 import interface_adapter.view_summary.ViewSummaryController;
-
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.GridLayout;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -14,11 +18,6 @@ import javax.swing.JTable;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.GridLayout;
 
 /**
  * The View Monthly Summary part of the dashboard: pick a month, then see that month's expenses,
@@ -46,6 +45,7 @@ public class SummaryPanel extends JPanel implements DashboardViewModelListener {
 
     /**
      * Creates the panel and redraws it whenever the dashboard state changes.
+     *
      * @param viewModel the dashboard view model
      */
     public SummaryPanel(DashboardViewModel viewModel) {
@@ -98,6 +98,7 @@ public class SummaryPanel extends JPanel implements DashboardViewModelListener {
 
     /**
      * Connects the Show month button to the use case.
+     *
      * @param controller the view summary controller
      */
     public void setController(ViewSummaryController controller) {

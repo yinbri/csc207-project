@@ -1,6 +1,8 @@
 package data_access;
 
 import entity.ExchangeRate;
+import java.io.IOException;
+import java.util.concurrent.TimeUnit;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
@@ -8,9 +10,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import use_case.convert_currency.ExchangeRateDataAccessInterface;
 import use_case.convert_currency.ExchangeRateUnavailableException;
-
-import java.io.IOException;
-import java.util.concurrent.TimeUnit;
 
 /**
  * Gets live exchange rates from the free ExchangeRate-API "open access" endpoint
@@ -39,11 +38,9 @@ public class ExchangeRateApiDataAccessObject implements ExchangeRateDataAccessIn
                 throw new ExchangeRateUnavailableException("unknown currency " + toCurrency + ".");
             }
             return new ExchangeRate(fromCurrency, toCurrency, rates.getDouble(toCurrency));
-        }
-        catch (IOException ex) {
+        } catch (IOException ex) {
             throw new ExchangeRateUnavailableException("check your internet connection.");
-        }
-        catch (JSONException ex) {
+        } catch (JSONException ex) {
             throw new ExchangeRateUnavailableException("unexpected response from exchange rate service.");
         }
     }

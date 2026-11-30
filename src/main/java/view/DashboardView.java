@@ -3,15 +3,14 @@ package view;
 import interface_adapter.dashboard.DashboardState;
 import interface_adapter.dashboard.DashboardViewModel;
 import interface_adapter.dashboard.DashboardViewModelListener;
-
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Font;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Font;
 
 /**
  * The main screen. Panels that are still empty placeholders are replaced by each use case
@@ -91,8 +90,7 @@ public class DashboardView extends JPanel implements DashboardViewModelListener 
         if (!state.getError().isEmpty()) {
             messageLabel.setForeground(OVER_RED);
             messageLabel.setText(state.getError());
-        }
-        else {
+        } else {
             messageLabel.setForeground(OK_GREEN);
             messageLabel.setText(state.getMessage().isEmpty() ? " " : state.getMessage());
         }

@@ -2,10 +2,9 @@ package interface_adapter.convert_currency;
 
 import interface_adapter.dashboard.DashboardState;
 import interface_adapter.dashboard.DashboardViewModel;
+import java.util.Map;
 import use_case.convert_currency.ConvertCurrencyOutputBoundary;
 import use_case.convert_currency.ConvertCurrencyOutputData;
-
-import java.util.Map;
 
 /**
  * Presenter for the View Spending in Home Currency use case.

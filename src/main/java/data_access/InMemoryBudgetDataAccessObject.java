@@ -2,16 +2,15 @@ package data_access;
 
 import entity.Expense;
 import entity.MonthlyBudget;
-import use_case.add_expense.AddExpenseDataAccessInterface;
-import use_case.convert_currency.ConvertCurrencyDataAccessInterface;
-import use_case.set_budget.SetBudgetDataAccessInterface;
-import use_case.view_summary.ViewSummaryDataAccessInterface;
-
 import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import use_case.add_expense.AddExpenseDataAccessInterface;
+import use_case.convert_currency.ConvertCurrencyDataAccessInterface;
+import use_case.set_budget.SetBudgetDataAccessInterface;
+import use_case.view_summary.ViewSummaryDataAccessInterface;
 
 /**
  * Keeps expenses and budgets in memory only. Useful for tests; nothing is saved.
@@ -38,6 +37,7 @@ public class InMemoryBudgetDataAccessObject implements AddExpenseDataAccessInter
 
     /**
      * Returns the expenses recorded in a month.
+     *
      * @param month the month
      * @return the month's expenses (possibly empty)
      */
@@ -54,6 +54,7 @@ public class InMemoryBudgetDataAccessObject implements AddExpenseDataAccessInter
 
     /**
      * Returns whether a budget has been set for a month.
+     *
      * @param month the month
      * @return true if a budget exists
      */
@@ -64,6 +65,7 @@ public class InMemoryBudgetDataAccessObject implements AddExpenseDataAccessInter
 
     /**
      * Returns the budget for a month. Only call this if hasBudget(month) is true.
+     *
      * @param month the month
      * @return the budget, or null if none has been set
      */

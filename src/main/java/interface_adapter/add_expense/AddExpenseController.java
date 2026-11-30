@@ -15,6 +15,7 @@ public class AddExpenseController {
 
     /**
      * Starts the Add Expense use case.
+     *
      * @param amount the amount as typed
      * @param category the chosen category name
      * @param description a short description

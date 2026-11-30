@@ -15,6 +15,7 @@ public class Expense {
 
     /**
      * Creates a new expense.
+     *
      * @param id a unique identifier
      * @param amount the amount spent; must be positive
      * @param category the spending category
@@ -55,6 +56,7 @@ public class Expense {
 
     /**
      * Returns whether this expense happened in the given month.
+     *
      * @param month the month to check
      * @return true if the expense date falls in month
      */

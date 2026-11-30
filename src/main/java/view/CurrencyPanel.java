@@ -2,7 +2,10 @@ package view;
 
 import interface_adapter.convert_currency.ConvertCurrencyController;
 import interface_adapter.dashboard.DashboardViewModel;
-
+import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.GridLayout;
+import java.util.function.Supplier;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -10,10 +13,6 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
-import java.awt.BorderLayout;
-import java.awt.Component;
-import java.awt.GridLayout;
-import java.util.function.Supplier;
 
 /**
  * The View Spending in Home Currency part of the dashboard: pick a home currency, press Convert,
@@ -28,6 +27,7 @@ public class CurrencyPanel extends JPanel {
 
     /**
      * Creates the panel.
+     *
      * @param monthSupplier gives the month (YYYY-MM) to convert, read when Convert is pressed
      */
     public CurrencyPanel(Supplier<String> monthSupplier) {
@@ -59,6 +59,7 @@ public class CurrencyPanel extends JPanel {
 
     /**
      * Connects the Convert button to the use case.
+     *
      * @param controller the convert currency controller
      */
     public void setConvertCurrencyController(ConvertCurrencyController controller) {
@@ -67,6 +68,7 @@ public class CurrencyPanel extends JPanel {
 
     /**
      * Shows the converted amounts.
+     *
      * @param convertedText the text prepared by the presenter
      */
     public void showConvertedText(String convertedText) {

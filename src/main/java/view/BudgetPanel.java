@@ -3,15 +3,14 @@ package view;
 import interface_adapter.dashboard.DashboardViewModel;
 import interface_adapter.set_budget.SetBudgetController;
 import interface_adapter.view_summary.ViewSummaryController;
-
+import java.awt.Component;
+import java.awt.GridLayout;
+import java.time.YearMonth;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-import java.awt.Component;
-import java.awt.GridLayout;
-import java.time.YearMonth;
 
 /**
  * The form for the Set Monthly Budget use case: a month and a spending limit.
@@ -57,6 +56,7 @@ public class BudgetPanel extends JPanel {
 
     /**
      * Lets the panel refresh the monthly summary after a budget is set.
+     *
      * @param controller the view summary controller
      */
     public void setViewSummaryController(ViewSummaryController controller) {

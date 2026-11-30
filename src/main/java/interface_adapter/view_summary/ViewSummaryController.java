@@ -15,6 +15,7 @@ public class ViewSummaryController {
 
     /**
      * Starts the View Monthly Summary use case.
+     *
      * @param month the month as typed (YYYY-MM)
      */
     public void execute(String month) {

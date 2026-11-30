@@ -3,16 +3,15 @@ package view;
 import interface_adapter.add_expense.AddExpenseController;
 import interface_adapter.dashboard.DashboardViewModel;
 import interface_adapter.view_summary.ViewSummaryController;
-
+import java.awt.Component;
+import java.awt.GridLayout;
+import java.time.LocalDate;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-import java.awt.Component;
-import java.awt.GridLayout;
-import java.time.LocalDate;
 
 /**
  * The form for the Add Expense use case: amount, category, description and date.
@@ -69,6 +68,7 @@ public class AddExpensePanel extends JPanel {
 
     /**
      * Lets the panel refresh the monthly summary after an expense is added.
+     *
      * @param controller the view summary controller
      */
     public void setViewSummaryController(ViewSummaryController controller) {

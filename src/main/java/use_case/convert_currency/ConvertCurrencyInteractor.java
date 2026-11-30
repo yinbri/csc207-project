@@ -4,7 +4,6 @@ import entity.Category;
 import entity.ExchangeRate;
 import entity.MonthlyBudget;
 import entity.MonthlySpending;
-
 import java.time.YearMonth;
 import java.time.format.DateTimeParseException;
 import java.util.LinkedHashMap;
@@ -22,6 +21,7 @@ public class ConvertCurrencyInteractor implements ConvertCurrencyInputBoundary {
 
     /**
      * Creates the interactor.
+     *
      * @param budgetDataAccess where expenses and budgets are stored
      * @param exchangeRateDataAccess where exchange rates come from
      * @param presenter the output boundary
@@ -42,8 +42,7 @@ public class ConvertCurrencyInteractor implements ConvertCurrencyInputBoundary {
         final YearMonth month;
         try {
             month = YearMonth.parse(inputData.getMonth().trim());
-        }
-        catch (DateTimeParseException ex) {
+        } catch (DateTimeParseException ex) {
             presenter.prepareFailView("Month must be in YYYY-MM format.");
             return;
         }
@@ -62,8 +61,7 @@ public class ConvertCurrencyInteractor implements ConvertCurrencyInputBoundary {
         final ExchangeRate rate;
         try {
             rate = exchangeRateDataAccess.getRate(localCurrency, homeCurrency);
-        }
-        catch (ExchangeRateUnavailableException ex) {
+        } catch (ExchangeRateUnavailableException ex) {
             presenter.prepareFailView("Could not get exchange rate: " + ex.getMessage());
             return;
         }

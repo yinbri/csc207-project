@@ -16,6 +16,7 @@ public class MonthlySpending {
 
     /**
      * Creates the spending record for a month. Expenses outside the month are ignored.
+     *
      * @param month the month
      * @param expenses candidate expenses
      */
@@ -38,6 +39,7 @@ public class MonthlySpending {
 
     /**
      * Returns the total amount spent this month.
+     *
      * @return the total
      */
     public double getTotal() {
@@ -50,6 +52,7 @@ public class MonthlySpending {
 
     /**
      * Returns the amount spent in each category, including categories with no spending.
+     *
      * @return a map from category to amount, in category order
      */
     public Map<Category, Double> getTotalsByCategory() {

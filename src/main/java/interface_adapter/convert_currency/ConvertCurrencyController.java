@@ -15,6 +15,7 @@ public class ConvertCurrencyController {
 
     /**
      * Starts the View Spending in Home Currency use case.
+     *
      * @param month the month as typed (YYYY-MM)
      * @param homeCurrency the chosen home currency code
      */
