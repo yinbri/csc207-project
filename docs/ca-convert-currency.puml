@@ -1,0 +1,63 @@
+@startuml ca-convert-currency
+title View Spending in Home Currency: Clean Architecture (lead: Alexandra Nguyen)
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+left to right direction
+
+package "Frameworks & Drivers" #FDEDEC {
+  class CurrencyPanel
+  class DashboardView
+  class InMemoryBudgetDataAccessObject
+  class FileBudgetDataAccessObject
+}
+package "Interface Adapters" #FEF9E7 {
+  class ConvertCurrencyController
+  class ConvertCurrencyPresenter
+  class DashboardViewModel
+}
+package "Use Cases" #EAFAF1 {
+  interface ConvertCurrencyInputBoundary {
+    + execute(inputData : ConvertCurrencyInputData)
+  }
+  class ConvertCurrencyInputData
+  class ConvertCurrencyInteractor
+  interface ConvertCurrencyOutputBoundary {
+    + prepareSuccessView(outputData : ConvertCurrencyOutputData)
+    + prepareFailView(errorMessage : String)
+  }
+  class ConvertCurrencyOutputData
+  interface ConvertCurrencyDataAccessInterface
+}
+package "Entities" #EBF5FB {
+  class ExchangeRate
+  class MonthlySpending
+  class MonthlyBudget
+}
+
+package "Use Cases" #EAFAF1 {
+  interface ExchangeRateDataAccessInterface
+}
+package "Frameworks & Drivers" #FDEDEC {
+  class ExchangeRateApiDataAccessObject
+}
+ConvertCurrencyInteractor --> ExchangeRateDataAccessInterface
+ExchangeRateApiDataAccessObject ..|> ExchangeRateDataAccessInterface
+
+DashboardView *-- CurrencyPanel
+CurrencyPanel --> ConvertCurrencyController
+ConvertCurrencyController --> ConvertCurrencyInputBoundary
+ConvertCurrencyController ..> ConvertCurrencyInputData : creates
+ConvertCurrencyInteractor ..|> ConvertCurrencyInputBoundary
+ConvertCurrencyInteractor --> ConvertCurrencyOutputBoundary
+ConvertCurrencyInteractor ..> ConvertCurrencyOutputData : creates
+ConvertCurrencyInteractor --> ConvertCurrencyDataAccessInterface
+ConvertCurrencyPresenter ..|> ConvertCurrencyOutputBoundary
+ConvertCurrencyPresenter --> DashboardViewModel
+DashboardView ..> DashboardViewModel : observes
+InMemoryBudgetDataAccessObject ..|> ConvertCurrencyDataAccessInterface
+FileBudgetDataAccessObject --|> InMemoryBudgetDataAccessObject
+ConvertCurrencyInteractor ..> ExchangeRate
+ConvertCurrencyInteractor ..> MonthlySpending
+ConvertCurrencyInteractor ..> MonthlyBudget
+@enduml

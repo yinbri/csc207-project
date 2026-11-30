@@ -1,0 +1,56 @@
+@startuml entities
+title Budget Abroad: Entities
+skinparam classAttributeIconSize 0
+hide empty members
+
+enum Category {
+  RENT
+  FOOD
+  TRANSPORTATION
+  TUITION
+  ENTERTAINMENT
+  OTHER
+  --
+  - displayName : String
+  + getDisplayName() : String
+  + {static} fromDisplayName(name : String) : Category
+}
+
+class Expense {
+  - id : String
+  - amount : double
+  - category : Category
+  - description : String
+  - date : LocalDate
+  + isIn(month : YearMonth) : boolean
+}
+note bottom of Expense : amount must be > 0
+
+class MonthlySpending {
+  - month : YearMonth
+  - expenses : List<Expense>
+  + getExpenses() : List<Expense>
+  + getTotal() : double
+  + getTotalsByCategory() : Map<Category, Double>
+}
+
+class MonthlyBudget {
+  - month : YearMonth
+  - limit : double
+  + getRemaining(spending : MonthlySpending) : double
+  + isOverBudget(spending : MonthlySpending) : boolean
+}
+note bottom of MonthlyBudget : limit must be > 0
+
+class ExchangeRate {
+  - fromCurrency : String
+  - toCurrency : String
+  - rate : double
+  + convert(amount : double) : double
+}
+note bottom of ExchangeRate : rate must be > 0
+
+Expense --> "1" Category
+MonthlySpending o--> "*" Expense
+MonthlyBudget ..> MonthlySpending : uses
+@enduml

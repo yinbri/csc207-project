@@ -1,0 +1,27 @@
+@startuml architecture
+title Budget Abroad: Layers and the Dependency Rule
+skinparam packageStyle rectangle
+skinparam defaultTextAlignment left
+skinparam ranksep 40
+hide empty members
+
+rectangle "**Frameworks & Drivers**\n\nview: DashboardView, AddExpensePanel, BudgetPanel,\n          SummaryPanel, CurrencyPanel (Swing)\ndata_access: FileBudgetDataAccessObject (JSON file),\n          InMemoryBudgetDataAccessObject,\n          ExchangeRateApiDataAccessObject (OkHttp → open.er-api.com)\napp: Main, AppBuilder" as FD #FDEDEC
+
+rectangle "**Interface Adapters**\n\nAddExpenseController / AddExpensePresenter\nSetBudgetController / SetBudgetPresenter\nViewSummaryController / ViewSummaryPresenter\nConvertCurrencyController / ConvertCurrencyPresenter\nDashboardViewModel, DashboardState" as IA #FEF9E7
+
+rectangle "**Use Cases**  (one package each)\n\nadd_expense · set_budget · view_summary · convert_currency\nInputBoundary, InputData, Interactor,\nOutputBoundary, OutputData, DataAccessInterface" as UC #EAFAF1
+
+rectangle "**Entities**\n\nExpense, Category, MonthlySpending,\nMonthlyBudget, ExchangeRate" as EN #EBF5FB
+
+FD -down-> IA : depends on
+IA -down-> UC : depends on
+UC -down-> EN : depends on
+FD -[dashed]-> UC : DAOs implement\nData Access Interfaces
+
+note right of UC
+  Interactors only know entities and the
+  interfaces in their own package.
+  Nothing in Use Cases or Entities imports
+  Swing, OkHttp, org.json or java.io.
+end note
+@enduml
