@@ -1,0 +1,31 @@
+@startuml seq-add-expense
+title Add Expense (lead: Brian Yin)
+autonumber
+actor Student
+participant AddExpensePanel <<View>>
+participant AddExpenseController <<Controller>>
+participant AddExpenseInteractor <<Interactor>>
+participant Expense <<Entity>>
+participant "FileBudgetDataAccessObject" as DAO <<AddExpenseDataAccessInterface>>
+participant AddExpensePresenter <<Presenter>>
+participant DashboardViewModel <<ViewModel>>
+participant ViewSummaryController <<Controller>>
+
+Student -> AddExpensePanel : amount "12.50", category "Food",\ndescription, date "2026-11-03", click "Add expense"
+AddExpensePanel -> AddExpenseController : execute(amount, category, description, date)
+AddExpenseController -> AddExpenseInteractor : execute(AddExpenseInputData)
+alt amount > 0, valid category and date
+  AddExpenseInteractor -> Expense ** : new Expense(id, 12.5, FOOD, ..., 2026-11-03)
+  AddExpenseInteractor -> DAO : saveExpense(expense)
+  DAO -> DAO : rewrite budget_data.json
+  AddExpenseInteractor -> AddExpensePresenter : prepareSuccessView(AddExpenseOutputData)
+  AddExpensePresenter -> DashboardViewModel : message = "Added CAD 12.50 for Food ..."\nnotifyStateChanged()
+  AddExpensePanel -> AddExpensePanel : clear amount and description
+  AddExpensePanel -> ViewSummaryController : execute(month currently shown)
+  note right of ViewSummaryController : refreshes the summary so\nthe new expense appears
+else invalid amount, category or date
+  AddExpenseInteractor -> AddExpensePresenter : prepareFailView("Amount must be greater than zero.")
+  AddExpensePresenter -> DashboardViewModel : error = ...\nnotifyStateChanged()
+end
+DashboardViewModel --> AddExpensePanel : DashboardView redraws\n(Observer)
+@enduml

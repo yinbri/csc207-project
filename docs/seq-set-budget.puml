@@ -1,0 +1,30 @@
+@startuml seq-set-budget
+title Set Monthly Budget (lead: Kevin Liu)
+autonumber
+actor Student
+participant BudgetPanel <<View>>
+participant SetBudgetController <<Controller>>
+participant SetBudgetInteractor <<Interactor>>
+participant MonthlyBudget <<Entity>>
+participant "FileBudgetDataAccessObject" as DAO <<SetBudgetDataAccessInterface>>
+participant SetBudgetPresenter <<Presenter>>
+participant DashboardViewModel <<ViewModel>>
+participant ViewSummaryController <<Controller>>
+
+Student -> BudgetPanel : month "2026-12", limit "1800",\nclick "Set budget"
+BudgetPanel -> SetBudgetController : execute("2026-12", "1800")
+SetBudgetController -> SetBudgetInteractor : execute(SetBudgetInputData)
+alt month is YYYY-MM and limit > 0
+  SetBudgetInteractor -> MonthlyBudget ** : new MonthlyBudget(2026-12, 1800)
+  SetBudgetInteractor -> DAO : saveBudget(budget)
+  DAO -> DAO : rewrite budget_data.json
+  SetBudgetInteractor -> SetBudgetPresenter : prepareSuccessView(SetBudgetOutputData)
+  SetBudgetPresenter -> DashboardViewModel : message = "Budget for 2026-12 set to CAD 1,800.00."\nnotifyStateChanged()
+  BudgetPanel -> ViewSummaryController : execute("2026-12")
+  note right of ViewSummaryController : runs View Monthly Summary,\nso the new budget and\nremaining amount appear
+else invalid month or limit
+  SetBudgetInteractor -> SetBudgetPresenter : prepareFailView("Budget must be greater than zero.")
+  SetBudgetPresenter -> DashboardViewModel : error = ...\nnotifyStateChanged()
+end
+DashboardViewModel --> BudgetPanel : DashboardView redraws\n(Observer)
+@enduml

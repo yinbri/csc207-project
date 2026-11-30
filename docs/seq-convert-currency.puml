@@ -1,0 +1,36 @@
+@startuml seq-convert-currency
+title View Spending in Home Currency (lead: Alexandra Nguyen)
+autonumber
+actor Student
+participant CurrencyPanel <<View>>
+participant ConvertCurrencyController <<Controller>>
+participant ConvertCurrencyInteractor <<Interactor>>
+participant "ExchangeRateApiDataAccessObject" as API <<ExchangeRateDataAccessInterface>>
+participant "FileBudgetDataAccessObject" as DAO <<ConvertCurrencyDataAccessInterface>>
+participant ExchangeRate <<Entity>>
+participant ConvertCurrencyPresenter <<Presenter>>
+participant DashboardViewModel <<ViewModel>>
+
+Student -> CurrencyPanel : choose "CNY", click "Convert"
+CurrencyPanel -> ConvertCurrencyController : execute(month shown, "CNY")
+ConvertCurrencyController -> ConvertCurrencyInteractor : execute(ConvertCurrencyInputData)
+alt valid month, 3-letter code, not CAD
+  ConvertCurrencyInteractor -> API : getRate("CAD", "CNY")
+  API -> API : GET open.er-api.com/v6/latest/CAD
+  alt rate available
+    API --> ConvertCurrencyInteractor : ExchangeRate(CAD, CNY, 4.68)
+    ConvertCurrencyInteractor -> DAO : getExpensesForMonth(month)\nhasBudget(month) / getBudget(month)
+    ConvertCurrencyInteractor -> ExchangeRate : convert(budget), convert(spent),\nconvert(remaining), convert(each category)
+    ConvertCurrencyInteractor -> ConvertCurrencyPresenter : prepareSuccessView(ConvertCurrencyOutputData)
+    ConvertCurrencyPresenter -> DashboardViewModel : convertedText = "1 CAD = 4.68 CNY ..."\nnotifyStateChanged()
+  else no internet / unknown currency
+    API --> ConvertCurrencyInteractor : throws ExchangeRateUnavailableException
+    ConvertCurrencyInteractor -> ConvertCurrencyPresenter : prepareFailView("Could not get exchange rate: ...")
+    ConvertCurrencyPresenter -> DashboardViewModel : error = ...\nnotifyStateChanged()
+  end
+else invalid input
+  ConvertCurrencyInteractor -> ConvertCurrencyPresenter : prepareFailView(...)
+  ConvertCurrencyPresenter -> DashboardViewModel : error = ...\nnotifyStateChanged()
+end
+DashboardViewModel --> CurrencyPanel : DashboardView redraws\n(Observer)
+@enduml
