@@ -2,6 +2,7 @@ package interface_adapter.view_summary;
 
 import interface_adapter.dashboard.DashboardState;
 import interface_adapter.dashboard.DashboardViewModel;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -49,8 +50,10 @@ public class ViewSummaryPresenter implements ViewSummaryOutputBoundary {
 
         final List<String[]> rows = new ArrayList<>();
         for (ExpenseRow row : outputData.getExpenses()) {
+            // Columns 0-3 are shown in the table; ROW_ID and ROW_PLAIN_AMOUNT are for editing.
             rows.add(new String[] {row.getDate(), row.getCategory(), row.getDescription(),
-                DashboardViewModel.formatMoney(cur, row.getAmount())});
+                DashboardViewModel.formatMoney(cur, row.getAmount()), row.getId(),
+                BigDecimal.valueOf(row.getAmount()).stripTrailingZeros().toPlainString()});
         }
         state.setExpenseRows(rows);
 

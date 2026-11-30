@@ -7,6 +7,11 @@ import java.util.List;
  * Everything the Dashboard View displays, already formatted as strings.
  */
 public class DashboardState {
+    /** Index of the expense id in each expense row (not shown in the table). */
+    public static final int ROW_ID = 4;
+    /** Index of the plain amount, e.g. "2500", in each expense row (not shown in the table). */
+    public static final int ROW_PLAIN_AMOUNT = 5;
+
     private String month = "";
     private String budgetText = "No budget set";
     private String spentText = "";

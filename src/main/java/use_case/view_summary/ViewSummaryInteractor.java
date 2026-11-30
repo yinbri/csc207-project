@@ -64,7 +64,7 @@ public class ViewSummaryInteractor implements ViewSummaryInputBoundary {
         sorted.sort(Comparator.comparing(Expense::getDate));
         final List<ExpenseRow> rows = new ArrayList<>();
         for (Expense expense : sorted) {
-            rows.add(new ExpenseRow(expense.getDate().toString(),
+            rows.add(new ExpenseRow(expense.getId(), expense.getDate().toString(),
                     expense.getCategory().getDisplayName(),
                     expense.getDescription(), expense.getAmount()));
         }
