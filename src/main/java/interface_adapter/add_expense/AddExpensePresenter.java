@@ -11,6 +11,11 @@ import use_case.add_expense.AddExpenseOutputData;
 public class AddExpensePresenter implements AddExpenseOutputBoundary {
     private final DashboardViewModel viewModel;
 
+    /**
+     * Creates the presenter.
+     *
+     * @param viewModel the dashboard view model to update with the result
+     */
     public AddExpensePresenter(DashboardViewModel viewModel) {
         this.viewModel = viewModel;
     }
@@ -19,8 +24,10 @@ public class AddExpensePresenter implements AddExpenseOutputBoundary {
     public void prepareSuccessView(AddExpenseOutputData outputData) {
         final DashboardState state = viewModel.getState();
         state.setError("");
-        state.setMessage("Added " + DashboardViewModel.formatMoney(DashboardViewModel.LOCAL_CURRENCY,
-                outputData.getAmount()) + " for " + outputData.getCategory() + " on " + outputData.getDate() + ".");
+        final String amount = DashboardViewModel.formatMoney(DashboardViewModel.LOCAL_CURRENCY,
+                outputData.getAmount());
+        state.setMessage("Added " + amount + " for " + outputData.getCategory()
+                + " on " + outputData.getDate() + ".");
         viewModel.notifyStateChanged();
     }
 

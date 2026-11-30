@@ -16,6 +16,7 @@ public class MonthlySpending {
 
     /**
      * Creates the spending record for a month. Expenses outside the month are ignored.
+     *
      * @param month the month
      * @param expenses candidate expenses
      */
@@ -38,6 +39,7 @@ public class MonthlySpending {
 
     /**
      * Returns the total amount spent this month.
+     *
      * @return the total
      */
     public double getTotal() {
@@ -50,6 +52,7 @@ public class MonthlySpending {
 
     /**
      * Returns the amount spent in each category, including categories with no spending.
+     *
      * @return a map from category to amount, in category order
      */
     public Map<Category, Double> getTotalsByCategory() {
@@ -58,7 +61,8 @@ public class MonthlySpending {
             totals.put(category, 0.0);
         }
         for (Expense expense : expenses) {
-            totals.put(expense.getCategory(), totals.get(expense.getCategory()) + expense.getAmount());
+            final Category category = expense.getCategory();
+            totals.put(category, totals.get(category) + expense.getAmount());
         }
         return totals;
     }

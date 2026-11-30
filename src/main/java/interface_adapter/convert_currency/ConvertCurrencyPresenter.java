@@ -2,10 +2,9 @@ package interface_adapter.convert_currency;
 
 import interface_adapter.dashboard.DashboardState;
 import interface_adapter.dashboard.DashboardViewModel;
+import java.util.Map;
 import use_case.convert_currency.ConvertCurrencyOutputBoundary;
 import use_case.convert_currency.ConvertCurrencyOutputData;
-
-import java.util.Map;
 
 /**
  * Presenter for the View Spending in Home Currency use case.
@@ -13,6 +12,11 @@ import java.util.Map;
 public class ConvertCurrencyPresenter implements ConvertCurrencyOutputBoundary {
     private final DashboardViewModel viewModel;
 
+    /**
+     * Creates the presenter.
+     *
+     * @param viewModel the dashboard view model to update with the result
+     */
     public ConvertCurrencyPresenter(DashboardViewModel viewModel) {
         this.viewModel = viewModel;
     }
@@ -21,13 +25,19 @@ public class ConvertCurrencyPresenter implements ConvertCurrencyOutputBoundary {
     public void prepareSuccessView(ConvertCurrencyOutputData outputData) {
         final String home = outputData.getHomeCurrency();
         final StringBuilder text = new StringBuilder();
-        text.append(String.format("1 %s = %.4f %s%n%n", outputData.getLocalCurrency(), outputData.getRate(), home));
+        text.append(String.format("1 %s = %.4f %s%n%n",
+                outputData.getLocalCurrency(), outputData.getRate(), home));
         if (outputData.hasBudget()) {
-            text.append("Budget: ").append(DashboardViewModel.formatMoney(home, outputData.getBudget())).append('\n');
+            text.append("Budget: ")
+                    .append(DashboardViewModel.formatMoney(home, outputData.getBudget()))
+                    .append('\n');
         }
-        text.append("Spent: ").append(DashboardViewModel.formatMoney(home, outputData.getTotalSpent())).append('\n');
+        text.append("Spent: ")
+                .append(DashboardViewModel.formatMoney(home, outputData.getTotalSpent()))
+                .append('\n');
         if (outputData.hasBudget()) {
-            text.append("Remaining: ").append(DashboardViewModel.formatMoney(home, outputData.getRemaining()))
+            text.append("Remaining: ")
+                    .append(DashboardViewModel.formatMoney(home, outputData.getRemaining()))
                     .append('\n');
         }
         text.append('\n');

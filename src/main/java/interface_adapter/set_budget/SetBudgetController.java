@@ -9,12 +9,18 @@ import use_case.set_budget.SetBudgetInputData;
 public class SetBudgetController {
     private final SetBudgetInputBoundary interactor;
 
+    /**
+     * Creates the controller.
+     *
+     * @param interactor the Set Monthly Budget use case to start
+     */
     public SetBudgetController(SetBudgetInputBoundary interactor) {
         this.interactor = interactor;
     }
 
     /**
      * Starts the Set Budget use case.
+     *
      * @param month the month as typed (YYYY-MM)
      * @param limit the budget as typed
      */

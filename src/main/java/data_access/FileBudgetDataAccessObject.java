@@ -3,9 +3,6 @@ package data_access;
 import entity.Category;
 import entity.Expense;
 import entity.MonthlyBudget;
-import org.json.JSONArray;
-import org.json.JSONObject;
-
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -13,6 +10,8 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.YearMonth;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /**
  * Stores expenses and budgets in a JSON file so they survive restarting the app.
@@ -24,6 +23,7 @@ public class FileBudgetDataAccessObject extends InMemoryBudgetDataAccessObject {
 
     /**
      * Creates the DAO, loading any data already in the file.
+     *
      * @param filePath path to the JSON file (created if it does not exist)
      */
     public FileBudgetDataAccessObject(String filePath) {
@@ -70,8 +70,7 @@ public class FileBudgetDataAccessObject extends InMemoryBudgetDataAccessObject {
                     budgets.put(month, new MonthlyBudget(month, budgetObject.getDouble(key)));
                 }
             }
-        }
-        catch (IOException ex) {
+        } catch (IOException ex) {
             throw new RuntimeException("Could not read " + filePath, ex);
         }
     }
@@ -99,8 +98,7 @@ public class FileBudgetDataAccessObject extends InMemoryBudgetDataAccessObject {
 
         try {
             Files.write(filePath, root.toString(2).getBytes(StandardCharsets.UTF_8));
-        }
-        catch (IOException ex) {
+        } catch (IOException ex) {
             throw new RuntimeException("Could not write " + filePath, ex);
         }
     }

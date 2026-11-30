@@ -8,6 +8,7 @@ import entity.Expense;
 public interface AddExpenseDataAccessInterface {
     /**
      * Saves an expense.
+     *
      * @param expense the expense to save
      */
     void saveExpense(Expense expense);

@@ -11,6 +11,7 @@ public class MonthlyBudget {
 
     /**
      * Creates a budget.
+     *
      * @param month the month the budget applies to
      * @param limit the spending limit; must be positive
      * @throws IllegalArgumentException if limit is not positive
@@ -33,6 +34,7 @@ public class MonthlyBudget {
 
     /**
      * Returns how much money is left this month (negative if over budget).
+     *
      * @param spending the month's spending
      * @return limit minus total spent
      */
@@ -42,6 +44,7 @@ public class MonthlyBudget {
 
     /**
      * Returns whether the student has spent more than their budget.
+     *
      * @param spending the month's spending
      * @return true if over budget
      */

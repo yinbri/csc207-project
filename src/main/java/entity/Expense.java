@@ -15,6 +15,7 @@ public class Expense {
 
     /**
      * Creates a new expense.
+     *
      * @param id a unique identifier
      * @param amount the amount spent; must be positive
      * @param category the spending category
@@ -22,7 +23,8 @@ public class Expense {
      * @param date the day the money was spent
      * @throws IllegalArgumentException if amount is not positive
      */
-    public Expense(String id, double amount, Category category, String description, LocalDate date) {
+    public Expense(String id, double amount, Category category, String description,
+                   LocalDate date) {
         if (amount <= 0) {
             throw new IllegalArgumentException("Expense amount must be positive.");
         }
@@ -55,6 +57,7 @@ public class Expense {
 
     /**
      * Returns whether this expense happened in the given month.
+     *
      * @param month the month to check
      * @return true if the expense date falls in month
      */

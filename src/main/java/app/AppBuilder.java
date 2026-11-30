@@ -11,15 +11,14 @@ import interface_adapter.set_budget.SetBudgetController;
 import interface_adapter.set_budget.SetBudgetPresenter;
 import interface_adapter.view_summary.ViewSummaryController;
 import interface_adapter.view_summary.ViewSummaryPresenter;
+import java.time.YearMonth;
+import javax.swing.JFrame;
+import javax.swing.WindowConstants;
 import use_case.add_expense.AddExpenseInteractor;
 import use_case.convert_currency.ConvertCurrencyInteractor;
 import use_case.set_budget.SetBudgetInteractor;
 import use_case.view_summary.ViewSummaryInteractor;
 import view.DashboardView;
-
-import javax.swing.JFrame;
-import javax.swing.WindowConstants;
-import java.time.YearMonth;
 
 /**
  * Builds the application by creating each object and wiring them together (the "Main component"
@@ -27,7 +26,8 @@ import java.time.YearMonth;
  */
 public class AppBuilder {
     private final FileBudgetDataAccessObject budgetDataAccess;
-    private final ExchangeRateApiDataAccessObject exchangeRateDataAccess = new ExchangeRateApiDataAccessObject();
+    private final ExchangeRateApiDataAccessObject exchangeRateDataAccess =
+            new ExchangeRateApiDataAccessObject();
 
     private DashboardViewModel dashboardViewModel;
     private DashboardView dashboardView;
@@ -35,6 +35,7 @@ public class AppBuilder {
 
     /**
      * Creates the builder.
+     *
      * @param dataFilePath where budget data is saved
      */
     public AppBuilder(String dataFilePath) {
@@ -43,6 +44,7 @@ public class AppBuilder {
 
     /**
      * Adds the dashboard view.
+     *
      * @return this builder
      */
     public AppBuilder addDashboardView() {
@@ -53,17 +55,20 @@ public class AppBuilder {
 
     /**
      * Adds the Add Expense use case.
+     *
      * @return this builder
      */
     public AppBuilder addAddExpenseUseCase() {
         final AddExpenseInteractor interactor = new AddExpenseInteractor(budgetDataAccess,
                 new AddExpensePresenter(dashboardViewModel));
-        dashboardView.getAddExpensePanel().setAddExpenseController(new AddExpenseController(interactor));
+        dashboardView.getAddExpensePanel()
+                .setAddExpenseController(new AddExpenseController(interactor));
         return this;
     }
 
     /**
      * Adds the Set Monthly Budget use case.
+     *
      * @return this builder
      */
     public AppBuilder addSetBudgetUseCase() {
@@ -75,6 +80,7 @@ public class AppBuilder {
 
     /**
      * Adds the View Monthly Summary use case.
+     *
      * @return this builder
      */
     public AppBuilder addViewSummaryUseCase() {
@@ -89,18 +95,21 @@ public class AppBuilder {
 
     /**
      * Adds the View Spending in Home Currency use case.
+     *
      * @return this builder
      */
     public AppBuilder addConvertCurrencyUseCase() {
         final ConvertCurrencyInteractor interactor = new ConvertCurrencyInteractor(budgetDataAccess,
                 exchangeRateDataAccess, new ConvertCurrencyPresenter(dashboardViewModel),
                 DashboardViewModel.LOCAL_CURRENCY);
-        dashboardView.getCurrencyPanel().setConvertCurrencyController(new ConvertCurrencyController(interactor));
+        dashboardView.getCurrencyPanel()
+                .setConvertCurrencyController(new ConvertCurrencyController(interactor));
         return this;
     }
 
     /**
      * Creates the application window.
+     *
      * @return the application window
      */
     public JFrame build() {

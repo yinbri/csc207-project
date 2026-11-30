@@ -6,6 +6,11 @@ package use_case.view_summary;
 public class ViewSummaryInputData {
     private final String month;
 
+    /**
+     * Creates the input data.
+     *
+     * @param month the month to summarize, in YYYY-MM format
+     */
     public ViewSummaryInputData(String month) {
         this.month = month;
     }

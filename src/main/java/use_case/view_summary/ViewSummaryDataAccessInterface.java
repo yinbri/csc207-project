@@ -2,7 +2,6 @@ package use_case.view_summary;
 
 import entity.Expense;
 import entity.MonthlyBudget;
-
 import java.time.YearMonth;
 import java.util.List;
 
@@ -12,6 +11,7 @@ import java.util.List;
 public interface ViewSummaryDataAccessInterface {
     /**
      * Returns the expenses recorded in a month.
+     *
      * @param month the month
      * @return the month's expenses (possibly empty)
      */
@@ -19,6 +19,7 @@ public interface ViewSummaryDataAccessInterface {
 
     /**
      * Returns whether a budget has been set for a month.
+     *
      * @param month the month
      * @return true if a budget exists
      */
@@ -26,6 +27,7 @@ public interface ViewSummaryDataAccessInterface {
 
     /**
      * Returns the budget for a month. Only call this if hasBudget(month) is true.
+     *
      * @param month the month
      * @return the budget
      */

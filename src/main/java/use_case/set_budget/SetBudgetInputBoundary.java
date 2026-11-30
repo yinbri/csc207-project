@@ -6,6 +6,7 @@ package use_case.set_budget;
 public interface SetBudgetInputBoundary {
     /**
      * Sets (or replaces) the budget for a month.
+     *
      * @param inputData the month and the limit
      */
     void execute(SetBudgetInputData inputData);

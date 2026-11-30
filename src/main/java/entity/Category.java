@@ -23,6 +23,7 @@ public enum Category {
 
     /**
      * Looks up a category by its display name (case-insensitive).
+     *
      * @param name the display name, e.g. "Food"
      * @return the matching category
      * @throws IllegalArgumentException if no category has that name

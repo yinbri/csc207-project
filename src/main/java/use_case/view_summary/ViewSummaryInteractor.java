@@ -4,7 +4,6 @@ import entity.Category;
 import entity.Expense;
 import entity.MonthlyBudget;
 import entity.MonthlySpending;
-
 import java.time.YearMonth;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
@@ -20,6 +19,12 @@ public class ViewSummaryInteractor implements ViewSummaryInputBoundary {
     private final ViewSummaryDataAccessInterface dataAccess;
     private final ViewSummaryOutputBoundary presenter;
 
+    /**
+     * Creates the interactor.
+     *
+     * @param dataAccess where expenses and budgets are read from
+     * @param presenter the output boundary to report the result to
+     */
     public ViewSummaryInteractor(ViewSummaryDataAccessInterface dataAccess,
                                  ViewSummaryOutputBoundary presenter) {
         this.dataAccess = dataAccess;
@@ -31,13 +36,13 @@ public class ViewSummaryInteractor implements ViewSummaryInputBoundary {
         final YearMonth month;
         try {
             month = YearMonth.parse(inputData.getMonth().trim());
-        }
-        catch (DateTimeParseException ex) {
+        } catch (DateTimeParseException ex) {
             presenter.prepareFailView("Month must be in YYYY-MM format.");
             return;
         }
 
-        final MonthlySpending spending = new MonthlySpending(month, dataAccess.getExpensesForMonth(month));
+        final MonthlySpending spending = new MonthlySpending(month,
+                dataAccess.getExpensesForMonth(month));
 
         final boolean hasBudget = dataAccess.hasBudget(month);
         double budgetLimit = 0;
@@ -59,11 +64,12 @@ public class ViewSummaryInteractor implements ViewSummaryInputBoundary {
         sorted.sort(Comparator.comparing(Expense::getDate));
         final List<ExpenseRow> rows = new ArrayList<>();
         for (Expense expense : sorted) {
-            rows.add(new ExpenseRow(expense.getDate().toString(), expense.getCategory().getDisplayName(),
+            rows.add(new ExpenseRow(expense.getDate().toString(),
+                    expense.getCategory().getDisplayName(),
                     expense.getDescription(), expense.getAmount()));
         }
 
-        presenter.prepareSuccessView(new ViewSummaryOutputData(month.toString(), hasBudget, budgetLimit,
-                spending.getTotal(), remaining, overBudget, categoryTotals, rows));
+        presenter.prepareSuccessView(new ViewSummaryOutputData(month.toString(), hasBudget,
+                budgetLimit, spending.getTotal(), remaining, overBudget, categoryTotals, rows));
     }
 }

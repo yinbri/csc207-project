@@ -10,6 +10,7 @@ public class ExchangeRate {
 
     /**
      * Creates an exchange rate.
+     *
      * @param fromCurrency ISO code of the source currency, e.g. "CAD"
      * @param toCurrency ISO code of the target currency, e.g. "CNY"
      * @param rate units of toCurrency per 1 unit of fromCurrency; must be positive
@@ -38,6 +39,7 @@ public class ExchangeRate {
 
     /**
      * Converts an amount from the source currency to the target currency.
+     *
      * @param amount the amount in fromCurrency
      * @return the amount in toCurrency
      */

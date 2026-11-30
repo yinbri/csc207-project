@@ -6,6 +6,7 @@ package use_case.convert_currency;
 public interface ConvertCurrencyInputBoundary {
     /**
      * Converts a month's budget and spending into the student's home currency.
+     *
      * @param inputData the month and home currency
      */
     void execute(ConvertCurrencyInputData inputData);

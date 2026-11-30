@@ -6,6 +6,7 @@ package use_case.add_expense;
 public interface AddExpenseInputBoundary {
     /**
      * Records a new expense.
+     *
      * @param inputData the expense details entered by the user
      */
     void execute(AddExpenseInputData inputData);

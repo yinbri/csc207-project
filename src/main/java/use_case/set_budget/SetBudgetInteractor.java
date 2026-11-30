@@ -1,7 +1,6 @@
 package use_case.set_budget;
 
 import entity.MonthlyBudget;
-
 import java.time.YearMonth;
 import java.time.format.DateTimeParseException;
 
@@ -12,6 +11,12 @@ public class SetBudgetInteractor implements SetBudgetInputBoundary {
     private final SetBudgetDataAccessInterface dataAccess;
     private final SetBudgetOutputBoundary presenter;
 
+    /**
+     * Creates the interactor.
+     *
+     * @param dataAccess where budgets are saved
+     * @param presenter the output boundary to report the result to
+     */
     public SetBudgetInteractor(SetBudgetDataAccessInterface dataAccess,
                                SetBudgetOutputBoundary presenter) {
         this.dataAccess = dataAccess;
@@ -23,8 +28,7 @@ public class SetBudgetInteractor implements SetBudgetInputBoundary {
         final YearMonth month;
         try {
             month = YearMonth.parse(inputData.getMonth().trim());
-        }
-        catch (DateTimeParseException ex) {
+        } catch (DateTimeParseException ex) {
             presenter.prepareFailView("Month must be in YYYY-MM format.");
             return;
         }
@@ -32,8 +36,7 @@ public class SetBudgetInteractor implements SetBudgetInputBoundary {
         final double limit;
         try {
             limit = Double.parseDouble(inputData.getLimit().trim());
-        }
-        catch (NumberFormatException ex) {
+        } catch (NumberFormatException ex) {
             presenter.prepareFailView("Budget must be a number, e.g. 1500");
             return;
         }

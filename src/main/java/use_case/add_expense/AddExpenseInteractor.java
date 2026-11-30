@@ -2,7 +2,6 @@ package use_case.add_expense;
 
 import entity.Category;
 import entity.Expense;
-
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.UUID;
@@ -14,6 +13,12 @@ public class AddExpenseInteractor implements AddExpenseInputBoundary {
     private final AddExpenseDataAccessInterface dataAccess;
     private final AddExpenseOutputBoundary presenter;
 
+    /**
+     * Creates the interactor.
+     *
+     * @param dataAccess where expenses are saved
+     * @param presenter the output boundary to report the result to
+     */
     public AddExpenseInteractor(AddExpenseDataAccessInterface dataAccess,
                                 AddExpenseOutputBoundary presenter) {
         this.dataAccess = dataAccess;
@@ -25,8 +30,7 @@ public class AddExpenseInteractor implements AddExpenseInputBoundary {
         final double amount;
         try {
             amount = Double.parseDouble(inputData.getAmount().trim());
-        }
-        catch (NumberFormatException ex) {
+        } catch (NumberFormatException ex) {
             presenter.prepareFailView("Amount must be a number, e.g. 12.50");
             return;
         }
@@ -38,8 +42,7 @@ public class AddExpenseInteractor implements AddExpenseInputBoundary {
         final Category category;
         try {
             category = Category.fromDisplayName(inputData.getCategory());
-        }
-        catch (IllegalArgumentException ex) {
+        } catch (IllegalArgumentException ex) {
             presenter.prepareFailView("Please choose a valid category.");
             return;
         }
@@ -47,8 +50,7 @@ public class AddExpenseInteractor implements AddExpenseInputBoundary {
         final LocalDate date;
         try {
             date = LocalDate.parse(inputData.getDate().trim());
-        }
-        catch (DateTimeParseException ex) {
+        } catch (DateTimeParseException ex) {
             presenter.prepareFailView("Date must be in YYYY-MM-DD format.");
             return;
         }

@@ -1,7 +1,6 @@
 package interface_adapter.dashboard;
 
 import entity.Category;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,11 +12,13 @@ public class DashboardViewModel {
     public static final String VIEW_NAME = "dashboard";
     public static final String LOCAL_CURRENCY = "CAD";
     public static final String[] HOME_CURRENCY_OPTIONS = {
-        "CNY", "INR", "KRW", "JPY", "VND", "PHP", "PKR", "BDT", "NGN", "BRL", "MXN", "EUR", "GBP", "USD",
+        "CNY", "INR", "KRW", "JPY", "VND", "PHP", "PKR",
+        "BDT", "NGN", "BRL", "MXN", "EUR", "GBP", "USD",
     };
 
     /**
      * Returns the category names the user can choose from.
+     *
      * @return category display names
      */
     public static String[] getCategoryOptions() {
@@ -40,6 +41,11 @@ public class DashboardViewModel {
         this.state = state;
     }
 
+    /**
+     * Registers a listener to be told whenever the state changes.
+     *
+     * @param listener the listener, usually a view
+     */
     public void addListener(DashboardViewModelListener listener) {
         listeners.add(listener);
     }
@@ -55,6 +61,7 @@ public class DashboardViewModel {
 
     /**
      * Formats an amount of money for display, e.g. "CAD 1,234.50".
+     *
      * @param currency ISO currency code
      * @param amount the amount
      * @return the formatted string

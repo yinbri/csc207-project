@@ -9,6 +9,7 @@ import javax.swing.SwingUtilities;
 public class Main {
     /**
      * Builds and shows the app.
+     *
      * @param args optional: path of the data file (default budget_data.json)
      */
     public static void main(String[] args) {

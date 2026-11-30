@@ -2,13 +2,12 @@ package interface_adapter.view_summary;
 
 import interface_adapter.dashboard.DashboardState;
 import interface_adapter.dashboard.DashboardViewModel;
-import use_case.view_summary.ExpenseRow;
-import use_case.view_summary.ViewSummaryOutputBoundary;
-import use_case.view_summary.ViewSummaryOutputData;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import use_case.view_summary.ExpenseRow;
+import use_case.view_summary.ViewSummaryOutputBoundary;
+import use_case.view_summary.ViewSummaryOutputData;
 
 /**
  * Presenter for the View Monthly Summary use case.
@@ -16,6 +15,11 @@ import java.util.Map;
 public class ViewSummaryPresenter implements ViewSummaryOutputBoundary {
     private final DashboardViewModel viewModel;
 
+    /**
+     * Creates the presenter.
+     *
+     * @param viewModel the dashboard view model to update with the result
+     */
     public ViewSummaryPresenter(DashboardViewModel viewModel) {
         this.viewModel = viewModel;
     }
@@ -30,8 +34,7 @@ public class ViewSummaryPresenter implements ViewSummaryOutputBoundary {
         if (outputData.hasBudget()) {
             state.setBudgetText(DashboardViewModel.formatMoney(cur, outputData.getBudget()));
             state.setRemainingText(DashboardViewModel.formatMoney(cur, outputData.getRemaining()));
-        }
-        else {
+        } else {
             state.setBudgetText("No budget set");
             state.setRemainingText("-");
         }
@@ -39,7 +42,8 @@ public class ViewSummaryPresenter implements ViewSummaryOutputBoundary {
 
         final List<String> categoryLines = new ArrayList<>();
         for (Map.Entry<String, Double> entry : outputData.getCategoryTotals().entrySet()) {
-            categoryLines.add(entry.getKey() + ": " + DashboardViewModel.formatMoney(cur, entry.getValue()));
+            categoryLines.add(entry.getKey() + ": "
+                    + DashboardViewModel.formatMoney(cur, entry.getValue()));
         }
         state.setCategoryLines(categoryLines);
 
