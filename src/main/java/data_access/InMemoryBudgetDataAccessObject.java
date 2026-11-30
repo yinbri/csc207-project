@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import use_case.add_expense.AddExpenseDataAccessInterface;
 import use_case.convert_currency.ConvertCurrencyDataAccessInterface;
+import use_case.edit_expense.EditExpenseDataAccessInterface;
 import use_case.set_budget.SetBudgetDataAccessInterface;
 import use_case.view_summary.ViewSummaryDataAccessInterface;
 
@@ -21,7 +22,7 @@ import use_case.view_summary.ViewSummaryDataAccessInterface;
  */
 public class InMemoryBudgetDataAccessObject implements AddExpenseDataAccessInterface,
         SetBudgetDataAccessInterface, ViewSummaryDataAccessInterface,
-        ConvertCurrencyDataAccessInterface {
+        ConvertCurrencyDataAccessInterface, EditExpenseDataAccessInterface {
 
     protected final List<Expense> expenses = new ArrayList<>();
     protected final Map<YearMonth, MonthlyBudget> budgets = new HashMap<>();
@@ -34,6 +35,26 @@ public class InMemoryBudgetDataAccessObject implements AddExpenseDataAccessInter
     @Override
     public void saveBudget(MonthlyBudget budget) {
         budgets.put(budget.getMonth(), budget);
+    }
+
+    @Override
+    public boolean hasExpense(String id) {
+        for (Expense expense : expenses) {
+            if (expense.getId().equals(id)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public void updateExpense(Expense expense) {
+        for (int i = 0; i < expenses.size(); i++) {
+            if (expenses.get(i).getId().equals(expense.getId())) {
+                expenses.set(i, expense);
+                return;
+            }
+        }
     }
 
     /**

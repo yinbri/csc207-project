@@ -45,6 +45,12 @@ public class FileBudgetDataAccessObject extends InMemoryBudgetDataAccessObject {
         save();
     }
 
+    @Override
+    public void updateExpense(Expense expense) {
+        super.updateExpense(expense);
+        save();
+    }
+
     private void load() {
         try {
             final String text = new String(Files.readAllBytes(filePath), StandardCharsets.UTF_8);
