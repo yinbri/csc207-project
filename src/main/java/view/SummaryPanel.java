@@ -3,20 +3,25 @@ package view;
 import interface_adapter.dashboard.DashboardState;
 import interface_adapter.dashboard.DashboardViewModel;
 import interface_adapter.dashboard.DashboardViewModelListener;
+import interface_adapter.edit_expense.EditExpenseController;
 import interface_adapter.view_summary.ViewSummaryController;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -29,6 +34,7 @@ public class SummaryPanel extends JPanel implements DashboardViewModelListener {
 
     private final DashboardViewModel viewModel;
     private ViewSummaryController viewSummaryController;
+    private EditExpenseController editExpenseController;
 
     private final JTextField monthField = new JTextField(8);
     private final JLabel budgetLabel = new JLabel();
@@ -42,6 +48,7 @@ public class SummaryPanel extends JPanel implements DashboardViewModelListener {
             return false;
         }
     };
+    private final JTable table = new JTable(tableModel);
 
     /**
      * Creates the panel and redraws it whenever the dashboard state changes.
@@ -66,8 +73,64 @@ public class SummaryPanel extends JPanel implements DashboardViewModelListener {
         monthPanel.add(monthField);
         monthPanel.add(showMonth);
         add(monthPanel, BorderLayout.NORTH);
-        add(new JScrollPane(new JTable(tableModel)), BorderLayout.CENTER);
+        add(buildExpenseTable(), BorderLayout.CENTER);
         add(buildTotals(), BorderLayout.EAST);
+    }
+
+    private JPanel buildExpenseTable() {
+        table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        table.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent evt) {
+                if (evt.getClickCount() == 2 && table.getSelectedRow() >= 0) {
+                    editSelectedExpense();
+                }
+            }
+        });
+
+        final JButton edit = new JButton("Edit selected expense");
+        edit.addActionListener(evt -> editSelectedExpense());
+        final JPanel buttons = new JPanel();
+        buttons.add(edit);
+
+        final JPanel panel = new JPanel(new BorderLayout());
+        panel.add(new JScrollPane(table), BorderLayout.CENTER);
+        panel.add(buttons, BorderLayout.SOUTH);
+        return panel;
+    }
+
+    /**
+     * Opens the edit form for the selected row. If the change is rejected, shows why and
+     * reopens the form with what the user typed; if it succeeds, redraws the month.
+     */
+    private void editSelectedExpense() {
+        final int selected = table.getSelectedRow();
+        if (editExpenseController == null) {
+            return;
+        }
+        if (selected < 0) {
+            JOptionPane.showMessageDialog(this, "Select an expense in the table first.");
+            return;
+        }
+        final String[] row = viewModel.getState().getExpenseRows().get(selected);
+        final String id = row[DashboardState.ROW_ID];
+        String[] values = {row[DashboardState.ROW_PLAIN_AMOUNT], row[1], row[2], row[0]};
+        while (true) {
+            values = EditExpenseDialog.show(this, values[0], values[1], values[2], values[3]);
+            if (values == null) {
+                return;
+            }
+            editExpenseController.execute(id, values[0], values[1], values[2], values[3]);
+            final String error = viewModel.getState().getError();
+            if (error.isEmpty()) {
+                break;
+            }
+            JOptionPane.showMessageDialog(this, error, "Could not save",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+        if (viewSummaryController != null) {
+            viewSummaryController.execute(viewModel.getState().getMonth());
+        }
     }
 
     private JPanel buildTotals() {
@@ -103,6 +166,15 @@ public class SummaryPanel extends JPanel implements DashboardViewModelListener {
      */
     public void setController(ViewSummaryController controller) {
         this.viewSummaryController = controller;
+    }
+
+    /**
+     * Connects the Edit selected expense button (and double-click) to the Edit Expense use case.
+     *
+     * @param controller the edit expense controller
+     */
+    public void setEditExpenseController(EditExpenseController controller) {
+        this.editExpenseController = controller;
     }
 
     @Override

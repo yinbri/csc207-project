@@ -20,6 +20,7 @@ public class Main {
                     .addAddExpenseUseCase()
                     .addSetBudgetUseCase()
                     .addViewSummaryUseCase()
+                    .addEditExpenseUseCase()
                     .addConvertCurrencyUseCase()
                     .build();
             application.setLocationRelativeTo(null);
