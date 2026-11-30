@@ -1,0 +1,21 @@
+{
+  "budgets": {
+    "2026-11": 2200,
+    "2026-12": 2000
+  },
+  "expenses": [
+    {"id": "n1", "amount": 1350, "category": "RENT", "description": "November rent (shared apt)", "date": "2026-11-01"},
+    {"id": "n2", "amount": 156, "category": "TRANSPORTATION", "description": "TTC monthly pass", "date": "2026-11-01"},
+    {"id": "n3", "amount": 84.37, "category": "FOOD", "description": "Groceries - T&T", "date": "2026-11-03"},
+    {"id": "n4", "amount": 18.5, "category": "FOOD", "description": "Lunch at Robarts", "date": "2026-11-05"},
+    {"id": "n5", "amount": 32, "category": "ENTERTAINMENT", "description": "Movie night", "date": "2026-11-08"},
+    {"id": "n6", "amount": 61.2, "category": "FOOD", "description": "Groceries - No Frills", "date": "2026-11-10"},
+    {"id": "n7", "amount": 120, "category": "OTHER", "description": "Winter jacket (sale)", "date": "2026-11-12"},
+    {"id": "d1", "amount": 1350, "category": "RENT", "description": "December rent (shared apt)", "date": "2026-12-01"},
+    {"id": "d2", "amount": 156, "category": "TRANSPORTATION", "description": "TTC monthly pass", "date": "2026-12-01"},
+    {"id": "d3", "amount": 72.85, "category": "FOOD", "description": "Groceries - T&T", "date": "2026-12-02"},
+    {"id": "d4", "amount": 14.25, "category": "FOOD", "description": "Lunch at Robarts", "date": "2026-12-03"},
+    {"id": "d5", "amount": 45, "category": "ENTERTAINMENT", "description": "Concert ticket", "date": "2026-12-05"},
+    {"id": "d6", "amount": 23.6, "category": "FOOD", "description": "Bubble tea with friends", "date": "2026-12-06"}
+  ]
+}

@@ -1,0 +1,50 @@
+@startuml ca-set-budget
+title Set Monthly Budget: Clean Architecture (lead: Kevin Liu)
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+left to right direction
+
+package "Frameworks & Drivers" #FDEDEC {
+  class BudgetPanel
+  class DashboardView
+  class InMemoryBudgetDataAccessObject
+  class FileBudgetDataAccessObject
+}
+package "Interface Adapters" #FEF9E7 {
+  class SetBudgetController
+  class SetBudgetPresenter
+  class DashboardViewModel
+}
+package "Use Cases" #EAFAF1 {
+  interface SetBudgetInputBoundary {
+    + execute(inputData : SetBudgetInputData)
+  }
+  class SetBudgetInputData
+  class SetBudgetInteractor
+  interface SetBudgetOutputBoundary {
+    + prepareSuccessView(outputData : SetBudgetOutputData)
+    + prepareFailView(errorMessage : String)
+  }
+  class SetBudgetOutputData
+  interface SetBudgetDataAccessInterface
+}
+package "Entities" #EBF5FB {
+  class MonthlyBudget
+}
+
+DashboardView *-- BudgetPanel
+BudgetPanel --> SetBudgetController
+SetBudgetController --> SetBudgetInputBoundary
+SetBudgetController ..> SetBudgetInputData : creates
+SetBudgetInteractor ..|> SetBudgetInputBoundary
+SetBudgetInteractor --> SetBudgetOutputBoundary
+SetBudgetInteractor ..> SetBudgetOutputData : creates
+SetBudgetInteractor --> SetBudgetDataAccessInterface
+SetBudgetPresenter ..|> SetBudgetOutputBoundary
+SetBudgetPresenter --> DashboardViewModel
+DashboardView ..> DashboardViewModel : observes
+InMemoryBudgetDataAccessObject ..|> SetBudgetDataAccessInterface
+FileBudgetDataAccessObject --|> InMemoryBudgetDataAccessObject
+SetBudgetInteractor ..> MonthlyBudget
+@enduml

@@ -1,0 +1,54 @@
+@startuml ca-view-summary
+title View Monthly Summary: Clean Architecture (lead: Jinyeong Soul)
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+left to right direction
+
+package "Frameworks & Drivers" #FDEDEC {
+  class SummaryPanel
+  class DashboardView
+  class InMemoryBudgetDataAccessObject
+  class FileBudgetDataAccessObject
+}
+package "Interface Adapters" #FEF9E7 {
+  class ViewSummaryController
+  class ViewSummaryPresenter
+  class DashboardViewModel
+}
+package "Use Cases" #EAFAF1 {
+  interface ViewSummaryInputBoundary {
+    + execute(inputData : ViewSummaryInputData)
+  }
+  class ViewSummaryInputData
+  class ViewSummaryInteractor
+  interface ViewSummaryOutputBoundary {
+    + prepareSuccessView(outputData : ViewSummaryOutputData)
+    + prepareFailView(errorMessage : String)
+  }
+  class ViewSummaryOutputData
+  interface ViewSummaryDataAccessInterface
+}
+package "Entities" #EBF5FB {
+  class MonthlySpending
+  class MonthlyBudget
+  class Expense
+}
+
+DashboardView *-- SummaryPanel
+SummaryPanel --> ViewSummaryController
+ViewSummaryController --> ViewSummaryInputBoundary
+ViewSummaryController ..> ViewSummaryInputData : creates
+ViewSummaryInteractor ..|> ViewSummaryInputBoundary
+ViewSummaryInteractor --> ViewSummaryOutputBoundary
+ViewSummaryInteractor ..> ViewSummaryOutputData : creates
+ViewSummaryInteractor --> ViewSummaryDataAccessInterface
+ViewSummaryPresenter ..|> ViewSummaryOutputBoundary
+ViewSummaryPresenter --> DashboardViewModel
+DashboardView ..> DashboardViewModel : observes
+InMemoryBudgetDataAccessObject ..|> ViewSummaryDataAccessInterface
+FileBudgetDataAccessObject --|> InMemoryBudgetDataAccessObject
+ViewSummaryInteractor ..> MonthlySpending
+ViewSummaryInteractor ..> MonthlyBudget
+ViewSummaryInteractor ..> Expense
+@enduml

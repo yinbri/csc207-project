@@ -1,0 +1,33 @@
+@startuml seq-view-summary
+title View Monthly Summary (lead: Jinyeong Soul)
+autonumber
+actor Student
+participant SummaryPanel <<View>>
+participant ViewSummaryController <<Controller>>
+participant ViewSummaryInteractor <<Interactor>>
+participant "FileBudgetDataAccessObject" as DAO <<ViewSummaryDataAccessInterface>>
+participant MonthlySpending <<Entity>>
+participant MonthlyBudget <<Entity>>
+participant ViewSummaryPresenter <<Presenter>>
+participant DashboardViewModel <<ViewModel>>
+
+Student -> SummaryPanel : month "2026-11", click "Show month"
+SummaryPanel -> ViewSummaryController : execute("2026-11")
+ViewSummaryController -> ViewSummaryInteractor : execute(ViewSummaryInputData)
+alt month is YYYY-MM
+  ViewSummaryInteractor -> DAO : getExpensesForMonth(2026-11)
+  ViewSummaryInteractor -> MonthlySpending ** : new MonthlySpending(month, expenses)
+  ViewSummaryInteractor -> DAO : hasBudget(2026-11)
+  opt a budget is set
+    ViewSummaryInteractor -> DAO : getBudget(2026-11)
+    ViewSummaryInteractor -> MonthlyBudget : getRemaining(spending)\nisOverBudget(spending)
+  end
+  ViewSummaryInteractor -> MonthlySpending : getTotal()\ngetTotalsByCategory()
+  ViewSummaryInteractor -> ViewSummaryPresenter : prepareSuccessView(ViewSummaryOutputData)
+  ViewSummaryPresenter -> DashboardViewModel : budget, spent, remaining, over-budget flag,\ncategory lines, expense rows\nnotifyStateChanged()
+else invalid month
+  ViewSummaryInteractor -> ViewSummaryPresenter : prepareFailView("Month must be in YYYY-MM format.")
+  ViewSummaryPresenter -> DashboardViewModel : error = ...\nnotifyStateChanged()
+end
+DashboardViewModel --> SummaryPanel : stateChanged(): redraw table and totals\n(remaining shown in red if over budget)
+@enduml

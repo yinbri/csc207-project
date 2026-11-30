@@ -143,11 +143,35 @@ a rate of about 937 on Nov 16, and an unknown currency code produced `ExchangeRa
 
 ## Design Diagrams
 
-### UML Class Diagram
-To be added in `docs/` (PlantUML source) once the use cases are merged.
+All diagrams are PlantUML. The `.puml` sources are in [`docs/`](docs) next to the rendered `.png` files.
+To regenerate after a design change: `java -jar plantuml.jar -tpng docs/*.puml`.
+
+### Layers and the Dependency Rule
+![Layers](docs/architecture.png)
+
+### UML Class Diagrams
+
+**Entities**
+
+![Entities](docs/entities.png)
+
+**Clean Architecture, one diagram per use case**
+
+| Use case | Lead | Diagram |
+|---|---|---|
+| Add Expense | Brian Yin | [ca-add-expense.png](docs/ca-add-expense.png) |
+| Set Monthly Budget | Kevin Liu | [ca-set-budget.png](docs/ca-set-budget.png) |
+| View Monthly Summary | Jinyeong Soul | [ca-view-summary.png](docs/ca-view-summary.png) |
+| View Spending in Home Currency | Alexandra Nguyen | [ca-convert-currency.png](docs/ca-convert-currency.png) |
 
 ### Sequence Diagrams
-To be added in `docs/`, one per use case.
+
+| Use case | Lead | Diagram |
+|---|---|---|
+| Add Expense | Brian Yin | [seq-add-expense.png](docs/seq-add-expense.png) |
+| Set Monthly Budget | Kevin Liu | [seq-set-budget.png](docs/seq-set-budget.png) |
+| View Monthly Summary | Jinyeong Soul | [seq-view-summary.png](docs/seq-view-summary.png) |
+| View Spending in Home Currency | Alexandra Nguyen | [seq-convert-currency.png](docs/seq-convert-currency.png) |
 
 ---
 
@@ -188,9 +212,10 @@ package, never about Swing, OkHttp or files. Presenters update the `DashboardVie
 | Use case: Add Expense (interactor, controller, presenter, `AddExpensePanel`, interactor tests) | Merged (PR 6) |
 | Use case: Set Monthly Budget (interactor, controller, presenter, `BudgetPanel`, interactor tests) | Merged (PR 7) |
 | Use case: View Monthly Summary (interactor, controller, presenter, `SummaryPanel`, interactor tests) | Merged (PR 8) |
-| Use case: View Spending in Home Currency (interactor, controller, presenter, `CurrencyPanel`, interactor tests) | This PR (PR 9) |
-| Unit tests for every interactor, 100% line coverage of entities and use cases | In progress: entities and all four interactors tested |
-| UML class diagram and sequence diagrams | To do |
+| Use case: View Spending in Home Currency (interactor, controller, presenter, `CurrencyPanel`, interactor tests) | Merged (PR 9) |
+| Refresh the summary after adding an expense / setting a budget | Merged (PRs 10, 11) |
+| Unit tests for every interactor, 100% line coverage of entities and use cases | Done: every entity and use case class at 100% line coverage (JaCoCo) |
+| UML class diagrams, sequence diagrams, demo data | This PR (PR 13) |
 
 ---
 
@@ -211,6 +236,16 @@ home currency and press **Convert** to see the shown month's budget, spending, a
 that currency (needs internet for the live exchange rate).
 
 To keep data somewhere else, pass a file path as the first program argument.
+
+### Demo data
+`demo-data/sample_budget_data.json` has a believable November and December (rent, TTC pass, groceries,
+etc.) with a budget for each month. Copy it to `budget_data.json` before a demo so the sample file
+itself stays unchanged:
+
+```bash
+cp demo-data/sample_budget_data.json budget_data.json
+mvn compile exec:java
+```
 
 ---
 
