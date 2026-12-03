@@ -264,6 +264,21 @@ package, never about Swing, OkHttp or files. Presenters update the `DashboardVie
 `DashboardView` listens to it (Observer). `AppBuilder` assembles the app one use case at a time
 (Builder) and chooses which data access implementations to plug in (Dependency Inversion).
 
+### Design pattern we introduced: Decorator (exchange rate cache)
+The exchange rate API only updates once a day, yet every **Convert** click called it over the internet:
+slow (~0.7 s) and broken without Wi-Fi. `CachingExchangeRateDataAccessObject` implements the same
+`ExchangeRateDataAccessInterface` as `ExchangeRateApiDataAccessObject` and **wraps** it. The first
+request for a currency pair each day goes to the wrapped API; later requests that day come from the
+cache (~0.1 ms) and work offline. The cache is saved to `exchange_rate_cache.json` so it survives
+restarts, and only same-day rates are reused, so "today's exchange rate" stays true.
+
+Neither `ConvertCurrencyInteractor` nor the API class changed: `AppBuilder` simply plugs in
+`new CachingExchangeRateDataAccessObject(new ExchangeRateApiDataAccessObject(), ...)`
+(Open/Closed Principle). Tests use a fake rate source to check caching, the next day, separate
+currency pairs, restarting offline, and a damaged cache file.
+
+![Decorator](docs/decorator.png)
+
 ### Window flow (accounts)
 1. `Main` creates one `FileUserDataAccessObject` (`users.csv`) and shows the sign in window built by
    `AuthBuilder`, starting on the sign up screen.
@@ -298,8 +313,9 @@ A real app would store a salted hash instead, and should never ask people to reu
 | Unit tests for every interactor, 100% line coverage of entities and use cases | Done: every entity and use case class at 100% line coverage (JaCoCo) |
 | UML class diagrams, sequence diagrams, demo data | Merged (PR 13) |
 | Checkstyle fixes (everything except indentation and package names) | Merged |
-| Extension: Edit Expense (interactor, controller, presenter, `EditExpenseDialog`, interactor tests) | This PR |
-| Accounts: `User` entity, Sign Up / Log In / Log Out use cases, `users.csv` storage, sign in window, per-user budget data, Log out button | Done on branch `login-auth` (not merged yet) |
+| Extension: Edit Expense (interactor, controller, presenter, `EditExpenseDialog`, interactor tests) | Merged |
+| Design pattern: Decorator caching exchange rates (`CachingExchangeRateDataAccessObject`, tests, diagram) | This PR |
+| Accounts: `User` entity, Sign Up / Log In / Log Out use cases, `users.csv` storage, sign in window, per-user budget data, Log out button | Merged (adapted from the course's `ca-login` example) |
 
 ---
 

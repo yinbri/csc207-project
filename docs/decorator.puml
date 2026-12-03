@@ -1,0 +1,43 @@
+@startuml decorator
+title Decorator: caching exchange rates without changing the use case
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+
+package "Use Cases" #EAFAF1 {
+  class ConvertCurrencyInteractor
+  interface ExchangeRateDataAccessInterface {
+    + getRate(from : String, to : String) : ExchangeRate
+  }
+}
+
+package "Frameworks & Drivers (data_access)" #FDEDEC {
+  class ExchangeRateApiDataAccessObject {
+    + getRate(from, to) : ExchangeRate
+    .. calls open.er-api.com ..
+  }
+  class CachingExchangeRateDataAccessObject <<Decorator>> {
+    - wrapped : ExchangeRateDataAccessInterface
+    - cache : Map<String, CachedRate>
+    + getRate(from, to) : ExchangeRate
+    .. today's rate from cache, else ask wrapped ..
+  }
+}
+
+package "app" #F4F4F4 {
+  class AppBuilder
+}
+
+ConvertCurrencyInteractor --> ExchangeRateDataAccessInterface : uses
+ExchangeRateApiDataAccessObject ..|> ExchangeRateDataAccessInterface
+CachingExchangeRateDataAccessObject ..|> ExchangeRateDataAccessInterface
+CachingExchangeRateDataAccessObject o--> "1" ExchangeRateDataAccessInterface : wraps
+AppBuilder ..> CachingExchangeRateDataAccessObject : new Caching(new Api(), ...)
+
+note bottom of CachingExchangeRateDataAccessObject
+  Same interface as the object it wraps, so the
+  interactor cannot tell the difference.
+  1st Convert of the day: ~690 ms (internet)
+  Later Converts: ~0.1 ms, and work offline
+end note
+@enduml
