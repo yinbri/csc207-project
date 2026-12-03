@@ -1,5 +1,6 @@
 package app;
 
+import data_access.CachingExchangeRateDataAccessObject;
 import data_access.ExchangeRateApiDataAccessObject;
 import data_access.FileBudgetDataAccessObject;
 import interface_adapter.add_expense.AddExpenseController;
@@ -15,11 +16,13 @@ import interface_adapter.set_budget.SetBudgetController;
 import interface_adapter.set_budget.SetBudgetPresenter;
 import interface_adapter.view_summary.ViewSummaryController;
 import interface_adapter.view_summary.ViewSummaryPresenter;
+import java.time.LocalDate;
 import java.time.YearMonth;
 import javax.swing.JFrame;
 import javax.swing.WindowConstants;
 import use_case.add_expense.AddExpenseInteractor;
 import use_case.convert_currency.ConvertCurrencyInteractor;
+import use_case.convert_currency.ExchangeRateDataAccessInterface;
 import use_case.edit_expense.EditExpenseInteractor;
 import use_case.logout.LogoutInteractor;
 import use_case.logout.LogoutUserDataAccessInterface;
@@ -33,8 +36,14 @@ import view.DashboardView;
  */
 public class AppBuilder {
     private final FileBudgetDataAccessObject budgetDataAccess;
-    private final ExchangeRateApiDataAccessObject exchangeRateDataAccess =
-            new ExchangeRateApiDataAccessObject();
+    /** File where today's exchange rates are cached (see CachingExchangeRateDataAccessObject). */
+    public static final String EXCHANGE_RATE_CACHE_FILE = "exchange_rate_cache.json";
+
+    // Decorator: the real API wrapped in a daily cache. Both implement
+    // ExchangeRateDataAccessInterface, so the Convert Currency use case cannot tell them apart.
+    private final ExchangeRateDataAccessInterface exchangeRateDataAccess =
+            new CachingExchangeRateDataAccessObject(new ExchangeRateApiDataAccessObject(),
+                    EXCHANGE_RATE_CACHE_FILE, LocalDate::now);
 
     private DashboardViewModel dashboardViewModel;
     private DashboardView dashboardView;
