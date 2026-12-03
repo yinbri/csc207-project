@@ -1,0 +1,38 @@
+package interface_adapter.login;
+
+import use_case.login.LoginInputBoundary;
+import use_case.login.LoginInputData;
+
+/**
+ * The controller for the Login Use Case.
+ */
+public class LoginController {
+
+    private final LoginInputBoundary loginUseCaseInteractor;
+
+    /**
+     * Creates the controller.
+     *
+     * @param loginUseCaseInteractor the Login use case to start
+     */
+    public LoginController(LoginInputBoundary loginUseCaseInteractor) {
+        this.loginUseCaseInteractor = loginUseCaseInteractor;
+    }
+
+    /**
+     * Executes the Login Use Case.
+     *
+     * @param username the username of the user logging in
+     * @param password the password of the user logging in
+     */
+    public void execute(String username, String password) {
+        loginUseCaseInteractor.execute(new LoginInputData(username, password));
+    }
+
+    /**
+     * Executes the "switch to SignupView" Use Case.
+     */
+    public void switchToSignupView() {
+        loginUseCaseInteractor.switchToSignupView();
+    }
+}

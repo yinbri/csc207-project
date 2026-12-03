@@ -22,6 +22,7 @@ public class DashboardState {
     private String convertedText = "";
     private String message = "";
     private String error = "";
+    private boolean loggedOut;
 
     public String getMonth() {
         return month;
@@ -101,5 +102,18 @@ public class DashboardState {
 
     public void setError(String error) {
         this.error = error;
+    }
+
+    /**
+     * Returns whether the user has logged out, so the dashboard should close.
+     *
+     * @return true after a successful log out
+     */
+    public boolean isLoggedOut() {
+        return loggedOut;
+    }
+
+    public void setLoggedOut(boolean loggedOut) {
+        this.loggedOut = loggedOut;
     }
 }
