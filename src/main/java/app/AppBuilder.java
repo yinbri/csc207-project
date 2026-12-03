@@ -7,6 +7,8 @@ import interface_adapter.add_expense.AddExpensePresenter;
 import interface_adapter.convert_currency.ConvertCurrencyController;
 import interface_adapter.convert_currency.ConvertCurrencyPresenter;
 import interface_adapter.dashboard.DashboardViewModel;
+import interface_adapter.logout.LogoutController;
+import interface_adapter.logout.LogoutPresenter;
 import interface_adapter.set_budget.SetBudgetController;
 import interface_adapter.set_budget.SetBudgetPresenter;
 import interface_adapter.view_summary.ViewSummaryController;
@@ -16,6 +18,8 @@ import javax.swing.JFrame;
 import javax.swing.WindowConstants;
 import use_case.add_expense.AddExpenseInteractor;
 import use_case.convert_currency.ConvertCurrencyInteractor;
+import use_case.logout.LogoutInteractor;
+import use_case.logout.LogoutUserDataAccessInterface;
 import use_case.set_budget.SetBudgetInteractor;
 import use_case.view_summary.ViewSummaryInteractor;
 import view.DashboardView;
@@ -32,6 +36,7 @@ public class AppBuilder {
     private DashboardViewModel dashboardViewModel;
     private DashboardView dashboardView;
     private ViewSummaryController viewSummaryController;
+    private Runnable onLogout;
 
     /**
      * Creates the builder.
@@ -108,6 +113,22 @@ public class AppBuilder {
     }
 
     /**
+     * Adds the Log out use case.
+     *
+     * @param userDataAccess where the current user is remembered
+     * @param onLogout called when the user has logged out, to open the log in window
+     * @return this builder
+     */
+    public AppBuilder addLogoutUseCase(LogoutUserDataAccessInterface userDataAccess,
+                                       Runnable onLogout) {
+        final LogoutInteractor interactor = new LogoutInteractor(userDataAccess,
+                new LogoutPresenter(dashboardViewModel));
+        dashboardView.setLogoutController(new LogoutController(interactor));
+        this.onLogout = onLogout;
+        return this;
+    }
+
+    /**
      * Creates the application window.
      *
      * @return the application window
@@ -117,6 +138,15 @@ public class AppBuilder {
         application.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         application.add(dashboardView);
         application.setSize(1100, 650);
+        if (onLogout != null) {
+            dashboardViewModel.addListener(() -> {
+                if (dashboardViewModel.getState().isLoggedOut()) {
+                    // Open the log in window first, then close the dashboard.
+                    onLogout.run();
+                    application.dispose();
+                }
+            });
+        }
         if (viewSummaryController != null) {
             viewSummaryController.execute(YearMonth.now().toString());
         }

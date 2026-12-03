@@ -21,8 +21,8 @@ for CSC207.
 Moving abroad to study means managing money in a new currency, often on a fixed budget. Budget Abroad
 lets a student record their expenses, set a spending limit for each month, see how much is left, and
 view the same numbers in their home currency using a live exchange rate. Expenses and budgets are
-entered in the local currency (CAD) and will be saved to a local JSON file so they are still there the
-next time the app is opened.
+entered in the local currency (CAD) and are saved to a local JSON file so they are still there the
+next time the app is opened. Each student signs up for a local account and gets their own data file.
 
 ---
 
@@ -38,6 +38,12 @@ next time the app is opened.
 4. **See my spending in my home currency** — As an international student, I want to see my budget and
    spending converted into my home currency, so that I can understand the amounts in terms I am used to
    (and explain them to my family).
+5. **Sign up** — As an international student, I want to create an account with a username and
+   password, so that my budget is kept separate from other people who use the same computer.
+6. **Log in** — As an international student, I want to log in with my username and password, so that
+   I see my own expenses and budgets.
+7. **Log out** — As an international student, I want to log out, so that someone else can log in on
+   the same computer without seeing my data.
 
 ---
 
@@ -76,25 +82,52 @@ next time the app is opened.
   - The chosen currency is the same as the local currency → the student is told there is nothing to
     convert.
 
+### Use Case 5: Sign Up
+- **Main flow:** The app opens on the sign up screen. The student chooses a username, a password, and
+  repeats the password. The account is saved and the log in screen opens with the username filled in.
+- **Alternative flows:**
+  - The username already exists → the student is told the user already exists.
+  - The two passwords differ, or the password or username is empty → the student is told what is wrong.
+  - The username has anything other than lowercase letters, numbers and underscores → the student is
+    told which characters are allowed.
+  - The password contains a comma → the student is told commas are not allowed (accounts are stored in
+    a comma separated file).
+  - The student presses **Go to Login** → the log in screen opens.
+
+### Use Case 6: Log In
+- **Main flow:** The student enters a username and password. The sign in window closes and the dashboard
+  opens, loaded with that student's own `budget_data_<username>.json`.
+- **Alternative flows:**
+  - The account does not exist → the student is told the account does not exist.
+  - The password is wrong → the student is told the password is incorrect.
+  - The student presses **Create account** → the sign up screen opens.
+
+### Use Case 7: Log Out
+- **Main flow:** The student presses **Log out** in the dashboard header. The log in window opens (empty,
+  ready for the next person) and the dashboard closes. Their data is already saved.
+- **Alternative flows:** none. Closing a window ends the app.
+
 ---
 
 ## Minimal Viable Product (MVP)
 
-All four use cases are part of the MVP. Each team member takes the lead on one: its interactor, the
-interfaces it needs, its controller and presenter, and the part of the UI that triggers it.
+All four budget use cases are part of the MVP. Each team member takes the lead on one: its interactor,
+the interfaces it needs, its controller and presenter, and the part of the UI that triggers it. The
+account use cases were added afterwards, so that each student has their own data.
 
-| Team Member | MVP Use Case |
-|-------------|--------------|
+| Team Member | Use Case |
+|-------------|----------|
 | Brian Yin | Add Expense |
 | Kevin Liu | Set Monthly Budget |
 | Jinyeong Soul | View Monthly Summary |
 | Alexandra Nguyen | View Spending in Home Currency |
+| Alexandra Nguyen | Sign Up, Log In, Log Out |
 
 ---
 
 ## Entities
 
-All five entities are implemented and unit tested.
+All six entities are implemented and unit tested.
 
 ### Expense
 - **Instance variables:** `id: String`, `amount: double`, `category: Category`, `description: String`,
@@ -119,6 +152,13 @@ All five entities are implemented and unit tested.
 - **Instance variables:** `fromCurrency: String`, `toCurrency: String`, `rate: double`
 - **Methods:** `convert(double amount): double`
 - **Rule:** the rate must be positive.
+
+### User
+- **Instance variables:** `name: String`, `password: String`
+- **Methods:** getters; created through `UserFactory.create(name, password)`
+- **Rule:** the name and the password must not be empty. (The stricter account rules, lowercase
+  letters, numbers and underscores for usernames and no commas in passwords, are enforced by the Sign
+  Up interactor.)
 
 ---
 
@@ -181,22 +221,42 @@ To regenerate after a design change: `java -jar plantuml.jar -tpng docs/*.puml`.
 
 ```
 src/main/java
-├── entity/             Expense, Category, MonthlySpending, MonthlyBudget, ExchangeRate
+├── entity/             Expense, Category, MonthlySpending, MonthlyBudget, ExchangeRate,
+│                       User, UserFactory
 ├── use_case/           one package per use case, each with InputBoundary, InputData, Interactor,
 │                       OutputBoundary, OutputData and a DataAccessInterface
-│                       (add_expense, set_budget, view_summary, convert_currency)
+│                       (add_expense, set_budget, view_summary, convert_currency,
+│                       signup, login, logout)
 ├── interface_adapter/  a Controller and Presenter per use case, plus the dashboard
-│                       ViewModel and State
+│                       ViewModel and State, the sign up and log in ViewModels and States,
+│                       and the ViewManagerModel (which screen of the sign in window is shown)
 ├── data_access/        FileBudgetDataAccessObject, InMemoryBudgetDataAccessObject,
-│                       ExchangeRateApiDataAccessObject
-├── view/               DashboardView and one panel per use case, e.g. AddExpensePanel (Swing)
-└── app/                Main, AppBuilder (wires everything together)
+│                       ExchangeRateApiDataAccessObject,
+│                       FileUserDataAccessObject (users.csv), InMemoryUserDataAccessObject
+├── view/               DashboardView and one panel per use case, e.g. AddExpensePanel (Swing);
+│                       SignupView, LoginView, ViewManager
+└── app/                Main, AuthBuilder (sign in window), AppBuilder (dashboard)
 ```
 
 Dependencies point inward: interactors only know about entities and the interfaces in their own
 package, never about Swing, OkHttp or files. Presenters update the `DashboardViewModel`, and
 `DashboardView` listens to it (Observer). `AppBuilder` assembles the app one use case at a time
 (Builder) and chooses which data access implementations to plug in (Dependency Inversion).
+
+### Window flow (accounts)
+1. `Main` creates one `FileUserDataAccessObject` (`users.csv`) and shows the sign in window built by
+   `AuthBuilder`, starting on the sign up screen.
+2. The log in presenter only updates `LoginState` (`loggedInUsername`). `AuthBuilder` listens, calls
+   back into `Main` with the username and closes the sign in window.
+3. `Main` builds a brand-new `AppBuilder` for `budget_data_<username>.json`, so nothing is shared
+   between users, and shows the dashboard.
+4. The logout presenter sets `loggedOut` on `DashboardState`. The dashboard listener opens a new sign
+   in window on the log in screen first, then disposes of the dashboard.
+
+### Known limitation: plain text passwords
+Passwords are stored as plain text in `users.csv`. This is fine for a course project that keeps all data
+on one local computer, but it is **not secure**: anyone who can open the file can read every password.
+A real app would store a salted hash instead, and should never ask people to reuse a real password.
 
 ---
 
@@ -215,7 +275,8 @@ package, never about Swing, OkHttp or files. Presenters update the `DashboardVie
 | Use case: View Spending in Home Currency (interactor, controller, presenter, `CurrencyPanel`, interactor tests) | Merged (PR 9) |
 | Refresh the summary after adding an expense / setting a budget | Merged (PRs 10, 11) |
 | Unit tests for every interactor, 100% line coverage of entities and use cases | Done: every entity and use case class at 100% line coverage (JaCoCo) |
-| UML class diagrams, sequence diagrams, demo data | This PR (PR 13) |
+| UML class diagrams, sequence diagrams, demo data | Done (PR 13); diagrams do not show the account use cases yet |
+| Accounts: `User` entity, Sign Up / Log In / Log Out use cases, `users.csv` storage, sign in window, per-user budget data, Log out button | Done on branch `login-auth` (not merged yet) |
 
 ---
 
@@ -228,22 +289,30 @@ mvn compile exec:java      # start the app
 mvn test                   # run the unit tests
 ```
 
-Add Expense and Set Monthly Budget save to `budget_data.json` and show a confirmation at the bottom
-of the window. Invalid input shows an error there instead. View Monthly Summary loads the current
+The app opens on the **Sign Up** screen (choose a username with lowercase letters, numbers and
+underscores, and a password without commas). Use **Go to Login** if you already have an account, and
+**Create account** on the log in screen to go back. After logging in, the dashboard opens. **Log out**
+in its header closes the dashboard and opens a fresh log in window. Accounts are saved in `users.csv`
+in the folder you start the app from.
+
+Add Expense and Set Monthly Budget save to `budget_data_<username>.json` (one file per account) and
+show a confirmation at the bottom of the window. Invalid input shows an error there instead. View Monthly Summary loads the current
 month at startup. Type a month and press **Show month** to see that month's expenses, budget, remaining
 amount, and category totals. The remaining amount is red when spending is over the budget. Choose a
 home currency and press **Convert** to see the shown month's budget, spending, and category totals in
 that currency (needs internet for the live exchange rate).
 
-To keep data somewhere else, pass a file path as the first program argument.
+The app takes no program arguments. An old `budget_data.json` from before accounts is not picked up
+automatically: copy it to `budget_data_<username>.json` for the account that should own it.
 
 ### Demo data
 `demo-data/sample_budget_data.json` has a believable November and December (rent, TTC pass, groceries,
-etc.) with a budget for each month. Copy it to `budget_data.json` before a demo so the sample file
-itself stays unchanged:
+etc.) with a budget for each month. Copy it to `budget_data_demo.json` before the demo so the sample
+file itself stays unchanged, then start the app and **sign up as `demo`** (any password without a
+comma). Log in as `demo` to see the data:
 
 ```bash
-cp demo-data/sample_budget_data.json budget_data.json
+cp demo-data/sample_budget_data.json budget_data_demo.json
 mvn compile exec:java
 ```
 
@@ -252,3 +321,7 @@ mvn compile exec:java
 ## Notes
 - Amounts are entered in CAD (the local currency); home currency conversion is display-only.
 - Each pull request should update the relevant section of this README.
+- Credit: the sign up, log in and log out design follows the course's login example,
+  [CSC207-2026F-UofT/ca-login](https://github.com/CSC207-2026F-UofT/ca-login) (`db-user` branch),
+  adapted here to use a local `users.csv` instead of the course server, with extra username and
+  password rules, and a finished Logout use case.

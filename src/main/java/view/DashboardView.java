@@ -3,18 +3,19 @@ package view;
 import interface_adapter.dashboard.DashboardState;
 import interface_adapter.dashboard.DashboardViewModel;
 import interface_adapter.dashboard.DashboardViewModelListener;
+import interface_adapter.logout.LogoutController;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
+import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 /**
- * The main screen. Panels that are still empty placeholders are replaced by each use case
- * with its own panel.
+ * The main screen: one panel per budget use case, and a Log out button in the header.
  */
 public class DashboardView extends JPanel implements DashboardViewModelListener {
     private static final Color OK_GREEN = new Color(0, 128, 0);
@@ -28,6 +29,7 @@ public class DashboardView extends JPanel implements DashboardViewModelListener 
     private final CurrencyPanel currencyPanel;
 
     private final JLabel messageLabel = new JLabel(" ");
+    private LogoutController logoutController;
 
     /**
      * Creates the main screen and its four panels.
@@ -55,9 +57,26 @@ public class DashboardView extends JPanel implements DashboardViewModelListener 
         final JLabel title = new JLabel("Budget Abroad");
         title.setFont(title.getFont().deriveFont(Font.BOLD, 20f));
 
+        final JButton logOut = new JButton("Log out");
+        logOut.addActionListener(evt -> {
+            if (logoutController != null) {
+                logoutController.execute();
+            }
+        });
+
         final JPanel header = new JPanel(new BorderLayout());
         header.add(title, BorderLayout.WEST);
+        header.add(logOut, BorderLayout.EAST);
         return header;
+    }
+
+    /**
+     * Connects the Log out button to the use case.
+     *
+     * @param controller the logout controller
+     */
+    public void setLogoutController(LogoutController controller) {
+        this.logoutController = controller;
     }
 
     private JPanel buildControls() {
